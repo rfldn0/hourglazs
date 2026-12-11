@@ -5,6 +5,26 @@ use serde::{Deserialize, Serialize, Serializer};
 
 use super::is_default;
 
+/// One time-log entry: how many hours were spent on a task on a given day.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct TimeEntry {
+    pub at: NaiveDate,
+    #[serde(serialize_with = "ser_hours_val")]
+    pub hours: f32,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub note: String,
+}
+
+/// Write `3` rather than `3.0` for whole-number hour values.
+fn ser_hours_val<S: Serializer>(h: &f32, s: S) -> Result<S::Ok, S::Error> {
+    if h.fract() == 0.0 && *h >= 0.0 {
+        s.serialize_u64(*h as u64)
+    } else {
+        s.serialize_f64(f64::from(*h))
+    }
+}
+
 /// Workflow column a task sits in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -130,6 +150,9 @@ pub struct Task {
     pub description: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<String>,
+    /// Time-log entries: actual hours worked on this task.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub logged: Vec<TimeEntry>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub subtasks: Vec<Task>,
 }
@@ -149,6 +172,7 @@ impl Task {
             milestone: false,
             description: String::new(),
             tags: Vec::new(),
+            logged: Vec::new(),
             subtasks: Vec::new(),
         }
     }

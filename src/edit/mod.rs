@@ -3,5 +3,5 @@
 mod ops;
 mod tree;
 
-pub use ops::{NewTask, Summary, TaskPatch, comment, create, delete, update};
+pub use ops::{NewTask, Summary, TaskPatch, comment, create, delete, log_time, update};
 pub use tree::{find, next_id};

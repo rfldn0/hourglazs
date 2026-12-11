@@ -387,6 +387,7 @@ button.link-quiet { border: 0; background: none; padding: 0; cursor: pointer; ma
 .column.over { background: var(--redtint); border-color: var(--red); }
 .card[draggable="true"] { cursor: grab; }
 .card.dragging { opacity: .4; }
+.log-time-form { padding-bottom: 4px; }
 .comment { display: flex; flex-direction: column; gap: 8px; }
 .comment > div { display: flex; justify-content: flex-end; }
 .detail-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }

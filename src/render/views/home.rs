@@ -1,6 +1,6 @@
 //! Home: what's due, project progress, recent activity.
 
-use chrono::Days;
+use chrono::{Days, Datelike};
 use maud::{Markup, html};
 
 use crate::domain::momentum::{self, Momentum, QUIET_AFTER};
@@ -128,6 +128,10 @@ fn momentum_strip(ctx: &Ctx) -> Markup {
     let all: Vec<&ProjectIndex> = site.projects.iter().collect();
     let days = momentum::activity(&all);
     let m = Momentum::new(&days, today);
+
+    // Monday of the current week.
+    let week_start = today - Days::new(today.weekday().num_days_from_monday() as u64);
+    let week_hours: f32 = site.projects.iter().map(|p| p.weekly_hours(week_start)).sum();
     let nudge = if m.active_today {
         format!("Today counts. {} this week.", plural(m.this_week, "action"))
     } else if m.streak > 0 {
@@ -153,6 +157,12 @@ fn momentum_strip(ctx: &Ctx) -> Markup {
             }
             div.momentum-body {
                 p.momentum-nudge { (nudge) }
+                @if week_hours > 0.0 {
+                    p.momentum-quiet {
+                        @let display = if week_hours.fract() == 0.0 { format!("{}h", week_hours as u32) } else { format!("{week_hours:.1}h") };
+                        strong { (display) } " logged this week"
+                    }
+                }
                 div.momentum-days role="img" aria-label=(format!("Last 8 weeks: {} active days", recent.iter().flatten().flatten().filter(|(_, n)| *n > 0).count())) {
                     @for (d, n) in recent.iter().flatten().flatten() {
                         span.(format!("l{}", momentum::level(*n))).today[*d == today] title=(format!("{}: {}", short(*d), plural(*n, "action"))) {}

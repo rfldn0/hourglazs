@@ -51,6 +51,16 @@ struct CommentReq {
     text: String,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LogTimeReq {
+    project: String,
+    id: String,
+    hours: f32,
+    #[serde(default)]
+    note: String,
+}
+
 /// Returns the JSON reply and a one-line summary of what changed.
 pub fn handle(data_dir: &Path, op: &str, body: &str) -> Result<(Value, Summary)> {
     let mut loaded = data::load(data_dir)?;
@@ -76,6 +86,11 @@ pub fn handle(data_dir: &Path, op: &str, body: &str) -> Result<(Value, Summary)>
         "comment" => {
             let r: CommentReq = parse(body)?;
             let s = edit::comment(project(&mut loaded, &r.project)?, r.task.as_deref(), &r.text, now)?;
+            (r.project, json!({}), s)
+        }
+        "log-time" => {
+            let r: LogTimeReq = parse(body)?;
+            let s = edit::log_time(project(&mut loaded, &r.project)?, &r.id, r.hours, r.note, now)?;
             (r.project, json!({}), s)
         }
         other => bail!("unknown operation {other:?}"),

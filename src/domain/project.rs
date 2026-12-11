@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use chrono::NaiveDate;
+use chrono::{Days, NaiveDate};
 
 use crate::model::{Accent, LogEntry, Project, Status, Task};
 
@@ -206,6 +206,27 @@ impl ProjectIndex {
     /// The `finished` date, else the last task completion.
     pub fn finished_on(&self) -> Option<NaiveDate> {
         self.finished.or_else(|| self.nodes.iter().filter_map(|n| n.task.done_on).max())
+    }
+
+    /// Total hours logged directly on task `i` (not including subtasks).
+    pub fn logged_hours(&self, i: usize) -> f32 {
+        self.nodes[i].task.logged.iter().map(|e| e.hours).sum()
+    }
+
+    /// Total hours logged on task `i` and all its subtasks.
+    pub fn logged_hours_tree(&self, i: usize) -> f32 {
+        self.subtree(i).iter().map(|&j| self.logged_hours(j)).sum()
+    }
+
+    /// Hours logged across the whole project within [week_start, week_start+6].
+    pub fn weekly_hours(&self, week_start: NaiveDate) -> f32 {
+        let week_end = week_start + Days::new(6);
+        self.nodes
+            .iter()
+            .flat_map(|n| n.task.logged.iter())
+            .filter(|e| e.at >= week_start && e.at <= week_end)
+            .map(|e| e.hours)
+            .sum()
     }
 }
 

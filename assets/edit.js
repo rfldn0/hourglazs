@@ -145,6 +145,19 @@
     });
   });
 
+  /* ---- log time ---- */
+  document.querySelectorAll('form[data-log-time]').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const hoursEl = form.querySelector('[name="hours"]');
+      const noteEl = form.querySelector('[name="note"]');
+      const hours = parseFloat(hoursEl.value);
+      if (!hours || hours <= 0) { toast('Enter a positive number of hours'); return; }
+      const { project, id } = target(form);
+      run('log-time', { project, id, hours, note: noteEl ? noteEl.value.trim() : '' });
+    });
+  });
+
   /* ---- notes ---- */
   document.querySelectorAll('form[data-comment]').forEach(form => {
     const text = form.querySelector('[name="text"]');

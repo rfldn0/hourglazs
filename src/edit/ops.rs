@@ -4,7 +4,7 @@ use anyhow::{Context, Result, bail};
 use chrono::{NaiveDate, NaiveDateTime};
 use serde::{Deserialize, Deserializer};
 
-use crate::model::{LogEntry, LogKind, Priority, Project, Status, Task};
+use crate::model::{LogEntry, LogKind, Priority, Project, Status, Task, TimeEntry};
 
 use super::tree;
 
@@ -147,6 +147,18 @@ pub fn delete(p: &mut Project, id: &str, now: NaiveDateTime) -> Result<Summary> 
     let extra = if gone.len() > 1 { format!(" and {} subtasks", gone.len() - 1) } else { String::new() };
     log(p, now, None, LogKind::Event, format!("deleted {} ({id}){extra}", removed.title));
     Ok(format!("{id}: delete {}{extra}", removed.title))
+}
+
+pub fn log_time(p: &mut Project, id: &str, hours: f32, note: String, now: NaiveDateTime) -> Result<Summary> {
+    if hours <= 0.0 {
+        bail!("hours must be positive");
+    }
+    let t = tree::find_mut(&mut p.tasks, id).with_context(|| format!("no task {id:?}"))?;
+    let title = t.title.clone();
+    t.logged.push(TimeEntry { at: now.date(), hours, note: note.trim().to_string() });
+    let display = if hours.fract() == 0.0 { format!("{}h", hours as u32) } else { format!("{hours:.1}h") };
+    log(p, now, Some(id), LogKind::Event, format!("logged {display} on {title}"));
+    Ok(format!("{id}: log {display}"))
 }
 
 pub fn comment(p: &mut Project, task: Option<&str>, text: &str, now: NaiveDateTime) -> Result<Summary> {

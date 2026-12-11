@@ -53,7 +53,8 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex, i: usize) -> Markup {
                 div.banner.warn role="status" { "Overdue since " (n.due().map(short).unwrap_or_default()) "." }
             }
 
-            @if ctx.editable { (props_form(n)) } @else { (props_view(n)) }
+            @let logged = p.logged_hours_tree(i);
+    @if ctx.editable { (props_form(n, logged)) } @else { (props_view(n, logged)) }
 
             @if ctx.editable {
                 label.block {
@@ -87,7 +88,7 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex, i: usize) -> Markup {
     )
 }
 
-fn props_view(n: &Node) -> Markup {
+fn props_view(n: &Node, logged: f32) -> Markup {
     html! {
         dl.props {
             dt { "Status" } dd { (status(n.task.status)) }
@@ -102,6 +103,15 @@ fn props_view(n: &Node) -> Markup {
                 }
                 @if let Some(h) = n.task.hours { " · " (hours(Some(h))) " estimated" }
             }
+            @if logged > 0.0 {
+                dt { "Logged" }
+                dd {
+                    (hours(Some(logged)))
+                    @if let Some(est) = n.task.hours {
+                        span.faint { " of " (hours(Some(est))) " est." }
+                    }
+                }
+            }
             @if let Some(d) = n.task.done_on { dt { "Completed" } dd { (short(d)) } }
             @if !n.task.tags.is_empty() {
                 dt { "Tags" }
@@ -111,7 +121,7 @@ fn props_view(n: &Node) -> Markup {
     }
 }
 
-fn props_form(n: &Node) -> Markup {
+fn props_form(n: &Node, logged: f32) -> Markup {
     let date = |d: Option<chrono::NaiveDate>| d.map(|d| d.to_string()).unwrap_or_default();
     // Show the effective span, including one derived from subtasks.
     let (start, due) = match n.span {
@@ -162,6 +172,15 @@ fn props_form(n: &Node) -> Markup {
                 input type="checkbox" data-field="milestone" checked[n.task.milestone];
                 span.faint { "Show as a ◆ on timelines and the public page" }
             }
+            @if logged > 0.0 {
+                span.prop-label { "Logged" }
+                span {
+                    (hours(Some(logged)))
+                    @if let Some(est) = n.task.hours {
+                        span.faint { " of " (hours(Some(est))) " est." }
+                    }
+                }
+            }
             @if let Some(d) = n.task.done_on {
                 span.prop-label { "Completed" } span { (short(d)) }
             }
@@ -211,6 +230,16 @@ fn activity(ctx: &Ctx, p: &ProjectIndex, n: &Node) -> Markup {
         section.block aria-labelledby="act" {
             div.block-head { h3 id="act" { "Activity" } }
             @if ctx.editable {
+                form.log-time-form data-log-time {
+                    div.inline-fields {
+                        label {
+                            span.faint.small { "Hours" }
+                            input.field.short type="number" name="hours" min="0.5" step="0.5" placeholder="0";
+                        }
+                        input.field type="text" name="note" style="flex:1;min-width:120px" placeholder="Optional note…";
+                        button.btn type="submit" { "Log time" }
+                    }
+                }
                 form.comment data-comment {
                     textarea.field.area name="text" rows="2" aria-label="Write a note" placeholder="Write a note…  (Ctrl+Enter to save)" {}
                     div { button.btn type="submit" { "Add note" } }

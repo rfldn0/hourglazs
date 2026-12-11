@@ -1,0 +1,298 @@
+{
+  "$schema": "../../schema/project.schema.json",
+  "name": "Goblet of Fire · Track A",
+  "key": "GF",
+  "color": "red",
+  "description": "Project ladder: learn programming by building pieces of an open-world evolution game; one concept, one video, one game piece per task",
+  "image": "images/goblet-of-fire.png",
+  "tasks": [
+    {
+      "id": "GF-1",
+      "title": "E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-2",
+      "title": "E1 · Creature stat roller (variables, types, random, I/O)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-3",
+      "title": "E2 · Creature cards (functions, lists, dictionaries)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-4",
+      "title": "E3 · The Creature class (OOP: classes, objects, methods)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-5",
+      "title": "E4 · Breeding machine (trait inheritance, mutation, probability)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-6",
+      "title": "E5 · Natural selection in the terminal (loops, sorting, fitness, genetic algorithm)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-7",
+      "title": "E6 · ASCII world map (2D arrays, nested loops, cellular automata)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-8",
+      "title": "E7 · First Pygame window (game loop, events, frame rate)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-9",
+      "title": "E8 · Noise-based terrain (Perlin/simplex noise, height maps, biomes)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-10",
+      "title": "E9 · Infinite world with chunks (hash maps, chunk loading, seeds)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-11",
+      "title": "E10 · Creatures that find food (graphs, BFS, A*, priority queues)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-12",
+      "title": "E11 · Predator vs. prey ecosystem (simulation design, state machines)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-13",
+      "title": "E12 · MILESTONE: Goblet v0.1 - evolution you can watch (itch.io release)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-14",
+      "title": "P3.1 · Tests for genetics logic (pytest, CI with GitHub Actions)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-15",
+      "title": "P3.2 · Save and load worlds (JSON, SQLite)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-16",
+      "title": "P3.3 · 10,000 creatures (profiling, Big-O, spatial hashing, quadtrees)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-17",
+      "title": "P3.4 · Sim stats dashboard (FastAPI, REST, web frontend, Google Cloud Run)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-18",
+      "title": "P3.5 · Separate sim and renderer (threads, processes)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-19",
+      "title": "P4.1 · 3D procedural terrain in Godot + C# (meshes, chunk streaming, LOD)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-20",
+      "title": "P4.2 · Genome to body (genes control shape, size, speed)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-21",
+      "title": "P4.3 · Evolving creature brains (small neural nets, neuroevolution)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-22",
+      "title": "P4.4 · Entity-component-system architecture (data-oriented design)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-23",
+      "title": "P5.1 · C++ engine modules (memory, pointers, performance)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-24",
+      "title": "P5.2 · Multiplayer (client-server, state sync, networking)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-25",
+      "title": "P5.3 · Open-source contributions (Godot or related libraries)",
+      "status": "backlog"
+    },
+    {
+      "id": "GF-26",
+      "title": "P5.4 · Backend system design (scaling, caching, queues)",
+      "status": "backlog"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-26",
+      "kind": "event",
+      "text": "created P5.4 · Backend system design (scaling, caching, queues)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-25",
+      "kind": "event",
+      "text": "created P5.3 · Open-source contributions (Godot or related libraries)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-24",
+      "kind": "event",
+      "text": "created P5.2 · Multiplayer (client-server, state sync, networking)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-23",
+      "kind": "event",
+      "text": "created P5.1 · C++ engine modules (memory, pointers, performance)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-22",
+      "kind": "event",
+      "text": "created P4.4 · Entity-component-system architecture (data-oriented design)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-21",
+      "kind": "event",
+      "text": "created P4.3 · Evolving creature brains (small neural nets, neuroevolution)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-20",
+      "kind": "event",
+      "text": "created P4.2 · Genome to body (genes control shape, size, speed)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-19",
+      "kind": "event",
+      "text": "created P4.1 · 3D procedural terrain in Godot + C# (meshes, chunk streaming, LOD)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-18",
+      "kind": "event",
+      "text": "created P3.5 · Separate sim and renderer (threads, processes)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-17",
+      "kind": "event",
+      "text": "created P3.4 · Sim stats dashboard (FastAPI, REST, web frontend, Google Cloud Run)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-16",
+      "kind": "event",
+      "text": "created P3.3 · 10,000 creatures (profiling, Big-O, spatial hashing, quadtrees)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-15",
+      "kind": "event",
+      "text": "created P3.2 · Save and load worlds (JSON, SQLite)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-14",
+      "kind": "event",
+      "text": "created P3.1 · Tests for genetics logic (pytest, CI with GitHub Actions)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-13",
+      "kind": "event",
+      "text": "created E12 · MILESTONE: Goblet v0.1 - evolution you can watch (itch.io release)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-12",
+      "kind": "event",
+      "text": "created E11 · Predator vs. prey ecosystem (simulation design, state machines)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-11",
+      "kind": "event",
+      "text": "created E10 · Creatures that find food (graphs, BFS, A*, priority queues)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-10",
+      "kind": "event",
+      "text": "created E9 · Infinite world with chunks (hash maps, chunk loading, seeds)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-9",
+      "kind": "event",
+      "text": "created E8 · Noise-based terrain (Perlin/simplex noise, height maps, biomes)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-8",
+      "kind": "event",
+      "text": "created E7 · First Pygame window (game loop, events, frame rate)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-7",
+      "kind": "event",
+      "text": "created E6 · ASCII world map (2D arrays, nested loops, cellular automata)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-6",
+      "kind": "event",
+      "text": "created E5 · Natural selection in the terminal (loops, sorting, fitness, genetic algorithm)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-5",
+      "kind": "event",
+      "text": "created E4 · Breeding machine (trait inheritance, mutation, probability)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-4",
+      "kind": "event",
+      "text": "created E3 · The Creature class (OOP: classes, objects, methods)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-3",
+      "kind": "event",
+      "text": "created E2 · Creature cards (functions, lists, dictionaries)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-2",
+      "kind": "event",
+      "text": "created E1 · Creature stat roller (variables, types, random, I/O)"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "created E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)"
+    }
+  ]
+}
