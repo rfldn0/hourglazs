@@ -6,7 +6,7 @@ mod project;
 mod task;
 
 pub use config::SiteConfig;
-pub use log::{LogEntry, LogKind, parse_when};
+pub use log::{LogEntry, LogKind, WorkCategory, parse_when};
 pub use project::{Accent, Project};
 pub use task::{Priority, Status, Task, TimeEntry};
 

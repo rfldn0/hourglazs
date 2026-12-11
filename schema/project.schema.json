@@ -164,9 +164,19 @@
         "kind": {
           "enum": [
             "note",
-            "event"
+            "event",
+            "work"
           ],
           "default": "note"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Duration in minutes; only for kind = work"
+        },
+        "category": {
+          "enum": ["development", "content", "study", "admin"],
+          "description": "Work category; only for kind = work"
         }
       }
     }

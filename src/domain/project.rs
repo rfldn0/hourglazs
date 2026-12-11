@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use chrono::{Days, NaiveDate};
 
-use crate::model::{Accent, LogEntry, Project, Status, Task};
+use crate::model::{Accent, LogEntry, Project, Status, Task, WorkCategory};
 
 use super::schedule::{Span, explicit_span};
 
@@ -30,7 +30,7 @@ impl Node {
     }
 
     pub fn due(&self) -> Option<NaiveDate> {
-        self.span.map(|s| if self.task.milestone { s.start } else { s.end })
+        self.span.map(|s| s.end)
     }
 
     pub fn is_late(&self, today: NaiveDate) -> bool {
@@ -227,6 +227,70 @@ impl ProjectIndex {
             .filter(|e| e.at >= week_start && e.at <= week_end)
             .map(|e| e.hours)
             .sum()
+    }
+
+    /// Minutes logged via `kind: work` entries within [week_start, week_start+6].
+    pub fn weekly_work_minutes(&self, week_start: NaiveDate) -> u32 {
+        let week_end = week_start + Days::new(6);
+        self.log
+            .iter()
+            .filter(|e| e.kind == crate::model::LogKind::Work)
+            .filter(|e| {
+                let d = e.at.date();
+                d >= week_start && d <= week_end
+            })
+            .filter_map(|e| e.minutes)
+            .sum()
+    }
+
+    /// Minutes per category for a given week (Mon–Sun). Categories with 0 minutes are omitted.
+    pub fn weekly_work_by_category(
+        &self,
+        week_start: NaiveDate,
+    ) -> std::collections::HashMap<WorkCategory, u32> {
+        let week_end = week_start + Days::new(6);
+        let mut map: std::collections::HashMap<WorkCategory, u32> = std::collections::HashMap::new();
+        for e in &self.log {
+            if e.kind == crate::model::LogKind::Work {
+                let d = e.at.date();
+                if d >= week_start && d <= week_end {
+                    if let (Some(mins), Some(cat)) = (e.minutes, e.category) {
+                        *map.entry(cat).or_default() += mins;
+                    }
+                }
+            }
+        }
+        map
+    }
+
+    /// Work log entries for all tasks, newest first, within [week_start, week_start+6].
+    pub fn work_sessions_in_week<'a>(&'a self, week_start: NaiveDate) -> Vec<&'a crate::model::LogEntry> {
+        let week_end = week_start + Days::new(6);
+        self.log
+            .iter()
+            .filter(|e| e.kind == crate::model::LogKind::Work)
+            .filter(|e| {
+                let d = e.at.date();
+                d >= week_start && d <= week_end
+            })
+            .collect()
+    }
+
+    /// Total minutes per task from work log entries in a given week.
+    pub fn task_minutes_in_week(&self, week_start: NaiveDate) -> std::collections::HashMap<String, u32> {
+        let week_end = week_start + Days::new(6);
+        let mut map: std::collections::HashMap<String, u32> = std::collections::HashMap::new();
+        for e in &self.log {
+            if e.kind == crate::model::LogKind::Work {
+                let d = e.at.date();
+                if d >= week_start && d <= week_end {
+                    if let (Some(mins), Some(task_id)) = (e.minutes, &e.task) {
+                        *map.entry(task_id.clone()).or_default() += mins;
+                    }
+                }
+            }
+        }
+        map
     }
 }
 

@@ -4,7 +4,7 @@ use anyhow::{Context, Result, bail};
 use chrono::{NaiveDate, NaiveDateTime};
 use serde::{Deserialize, Deserializer};
 
-use crate::model::{LogEntry, LogKind, Priority, Project, Status, Task, TimeEntry};
+use crate::model::{LogEntry, LogKind, Priority, Project, Status, Task, TimeEntry, WorkCategory};
 
 use super::tree;
 
@@ -175,7 +175,38 @@ pub fn comment(p: &mut Project, task: Option<&str>, text: &str, now: NaiveDateTi
 
 /// Newest entries go first, matching how the files are written by hand.
 fn log(p: &mut Project, at: NaiveDateTime, task: Option<&str>, kind: LogKind, text: String) {
-    p.log.insert(0, LogEntry { at, task: task.map(String::from), kind, text });
+    p.log.insert(0, LogEntry { at, task: task.map(String::from), kind, minutes: None, category: None, text });
+}
+
+pub fn log_work(
+    p: &mut Project,
+    task: Option<&str>,
+    minutes: u32,
+    category: WorkCategory,
+    text: String,
+    now: NaiveDateTime,
+) -> Result<Summary> {
+    if minutes == 0 {
+        bail!("minutes must be positive");
+    }
+    if let Some(id) = task {
+        tree::find(&p.tasks, id).with_context(|| format!("no task {id:?}"))?;
+    }
+    let display = if minutes % 60 == 0 {
+        format!("{}h", minutes / 60)
+    } else {
+        format!("{}m", minutes)
+    };
+    let entry_text = if text.trim().is_empty() { display.clone() } else { text.trim().into() };
+    p.log.insert(0, LogEntry {
+        at: now,
+        task: task.map(String::from),
+        kind: LogKind::Work,
+        minutes: Some(minutes),
+        category: Some(category),
+        text: entry_text,
+    });
+    Ok(format!("{}: work {display}", task.unwrap_or(&p.key)))
 }
 
 #[cfg(test)]

@@ -31,6 +31,7 @@ pub enum Tab {
     Board,
     Tasks,
     Gantt,
+    Hours,
     /// A single task page (no view highlighted).
     Task,
 }
@@ -212,6 +213,7 @@ fn sidebar(ctx: &Ctx, nav: Nav) -> Markup {
                     (nav_item(ctx.href(&routes::board(&p.slug, None)), "▦", "Board", "3", tab == Some(Tab::Board), true))
                     (nav_item(ctx.href(&routes::tasks(&p.slug)), "☰", "Tasks", "4", tab == Some(Tab::Tasks), true))
                     (nav_item(ctx.href(&routes::gantt(&p.slug)), "▤", "Gantt", "5", tab == Some(Tab::Gantt), true))
+                    (nav_item(ctx.href(&routes::hours(&p.slug)), "⏱", "Hours", "6", tab == Some(Tab::Hours), true))
                 }
             }
             div.nav-list {

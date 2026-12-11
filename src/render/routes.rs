@@ -40,6 +40,17 @@ pub fn gantt(slug: &str) -> String {
     format!("p/{slug}/gantt.html")
 }
 
+pub fn hours(slug: &str) -> String {
+    format!("p/{slug}/hours.html")
+}
+
+pub fn timesheet_csv(slug: &str) -> String {
+    format!("p/{slug}/timesheet.csv")
+}
+
+/// Weekly hours goal for the under-hours warning.
+pub const HOURS_GOAL: u32 = 20;
+
 pub fn task(slug: &str, id: &str) -> String {
     format!("{}{id}.html", task_dir(slug))
 }

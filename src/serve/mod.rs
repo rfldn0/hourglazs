@@ -75,6 +75,22 @@ fn get(opts: &Options, path: &str) -> Resp {
         };
     }
 
+    // CSV export
+    if path.ends_with(".csv") {
+        let loaded = match data::load(&opts.data) {
+            Ok(l) => l,
+            Err(e) => return problem_page(&[format!("{e:#}")]),
+        };
+        let site = Site::new(loaded, None);
+        // path looks like "p/{slug}/timesheet.csv"
+        if let Some(slug) = path.strip_prefix("p/").and_then(|s| s.strip_suffix("/timesheet.csv")) {
+            return match render::project_csv(&site, slug) {
+                Some(bytes) => bytes_resp(200, bytes, "text/csv; charset=utf-8"),
+                None => bytes_resp(404, b"not found".to_vec(), "text/plain; charset=utf-8"),
+            };
+        }
+    }
+
     let loaded = match data::load(&opts.data) {
         Ok(l) => l,
         Err(e) => return problem_page(&[format!("{e:#}")]),

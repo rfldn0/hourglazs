@@ -9,7 +9,7 @@ use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 
 use crate::data;
-use crate::edit::{self, NewTask, Summary, TaskPatch};
+use crate::edit::{self, log_work, NewTask, Summary, TaskPatch};
 use crate::model::{Priority, Status};
 
 #[derive(Deserialize)]
@@ -61,6 +61,18 @@ struct LogTimeReq {
     note: String,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LogWorkReq {
+    project: String,
+    #[serde(default)]
+    task: Option<String>,
+    minutes: u32,
+    category: crate::model::WorkCategory,
+    #[serde(default)]
+    text: String,
+}
+
 /// Returns the JSON reply and a one-line summary of what changed.
 pub fn handle(data_dir: &Path, op: &str, body: &str) -> Result<(Value, Summary)> {
     let mut loaded = data::load(data_dir)?;
@@ -91,6 +103,11 @@ pub fn handle(data_dir: &Path, op: &str, body: &str) -> Result<(Value, Summary)>
         "log-time" => {
             let r: LogTimeReq = parse(body)?;
             let s = edit::log_time(project(&mut loaded, &r.project)?, &r.id, r.hours, r.note, now)?;
+            (r.project, json!({}), s)
+        }
+        "log-work" => {
+            let r: LogWorkReq = parse(body)?;
+            let s = log_work(project(&mut loaded, &r.project)?, r.task.as_deref(), r.minutes, r.category, r.text, now)?;
             (r.project, json!({}), s)
         }
         other => bail!("unknown operation {other:?}"),

@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::fs;
 
-use crate::model::{Project, Task};
+use crate::model::{LogKind, Project, Task};
 
 use super::load::{Loaded, PROJECTS_DIR};
 
@@ -126,6 +126,23 @@ fn check_project(slug: &str, p: &Project, r: &mut Report) {
             && !ids.contains(task.as_str())
         {
             r.errors.push(format!("{slug}: log entry at {} refers to unknown task {task:?}", entry.at));
+        }
+    }
+
+    for entry in &p.log {
+        if entry.kind == LogKind::Work {
+            if entry.minutes.is_none() {
+                r.warnings.push(format!(
+                    "{slug}: work log entry at {} has no minutes field",
+                    entry.at
+                ));
+            }
+            if let Some(0) = entry.minutes {
+                r.errors.push(format!(
+                    "{slug}: work log entry at {} has minutes = 0; must be at least 1",
+                    entry.at
+                ));
+            }
         }
     }
 }

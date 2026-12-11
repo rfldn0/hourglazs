@@ -5,6 +5,15 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer, de::Error as _};
 
 use super::is_default;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum WorkCategory {
+    Development,
+    Content,
+    Study,
+    Admin,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum LogKind {
@@ -13,6 +22,8 @@ pub enum LogKind {
     Note,
     /// Something that happened ("completed Wireframes").
     Event,
+    /// A work session with duration and category.
+    Work,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -26,6 +37,12 @@ pub struct LogEntry {
     pub task: Option<String>,
     #[serde(default, skip_serializing_if = "is_default")]
     pub kind: LogKind,
+    /// Only for kind = work: duration in minutes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub minutes: Option<u32>,
+    /// Only for kind = work: type of work done.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<WorkCategory>,
     pub text: String,
 }
 

@@ -39,6 +39,7 @@ pub fn app_pages(site: &Site, editable: bool) -> Vec<Page> {
         add(routes::board(&p.slug, None), &|c| views::board::page(c, p, None));
         add(routes::tasks(&p.slug), &|c| views::tasks::page(c, p));
         add(routes::gantt(&p.slug), &|c| views::gantt::page(c, p));
+        add(routes::hours(&p.slug), &|c| views::hours::page(c, p));
         for (i, n) in p.nodes.iter().enumerate() {
             add(routes::task(&p.slug, &n.task.id), &|c| views::task::page(c, p, i));
             if !n.is_leaf() {
@@ -52,6 +53,11 @@ pub fn app_pages(site: &Site, editable: bool) -> Vec<Page> {
 /// One app page by route, or `None` if there is no such page.
 pub fn app_page(site: &Site, path: &str, editable: bool) -> Option<Markup> {
     app_pages(site, editable).into_iter().find(|p| p.path == path).map(|p| p.html)
+}
+
+/// Returns CSV bytes for a project's timesheet, or None if slug not found.
+pub fn project_csv(site: &Site, slug: &str) -> Option<Vec<u8>> {
+    site.projects.iter().find(|p| p.slug == slug).map(|p| views::hours::csv(p).into_bytes())
 }
 
 /// The public progress page, rendered as if it lived at `path`.

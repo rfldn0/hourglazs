@@ -136,7 +136,10 @@ fn bar(pct: u8, label: &str, spoken: &str) -> Markup {
 /* ---------------------------------------------------------------- momentum */
 
 fn momentum_section(projects: &[&ProjectIndex], days: &BTreeMap<NaiveDate, u32>, today: NaiveDate) -> Markup {
+    use chrono::{Datelike, Days};
     let m = Momentum::new(days, today);
+    let week_start = today - Days::new(today.weekday().num_days_from_monday() as u64);
+    let week_work_mins: u32 = projects.iter().map(|p| p.weekly_work_minutes(week_start)).sum();
     let overall = projects.iter().map(|p| p.overall()).fold(Progress { done: 0, total: 0 }, |a, b| Progress {
         done: a.done + b.done,
         total: a.total + b.total,
@@ -178,6 +181,11 @@ fn momentum_section(projects: &[&ProjectIndex], days: &BTreeMap<NaiveDate, u32>,
                 div.streak {
                     p.big.zero[m.streak == 0] { (m.streak) small { (if m.streak == 1 { " day" } else { " days" }) } }
                     p.mono { "Current streak · best " (plural(m.longest, "day", "days")) }
+                }
+                @if week_work_mins > 0 {
+                    @let wh = week_work_mins as f32 / 60.0;
+                    @let display = if wh.fract() == 0.0 { format!("{}h", wh as u32) } else { format!("{wh:.1}h") };
+                    p.pub-week-hours { strong { (display) } " this week" }
                 }
                 dl.stats {
                     div {
