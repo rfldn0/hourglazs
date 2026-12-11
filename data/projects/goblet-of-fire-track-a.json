@@ -3,7 +3,7 @@
   "name": "Goblet of Fire · Track A",
   "key": "GF",
   "color": "red",
-  "description": "Project ladder: learn programming by building pieces of an open-world evolution game; one concept, one video, one game piece per task",
+  "description": "Project ladder: building pieces of an open-world evolution game; one concept, one video, one game piece per task",
   "image": "images/goblet-of-fire.png",
   "tasks": [
     { "id": "GF-1", "title": "E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)", "start": "2026-12-12", "due": "2026-12-18", "description": "Install Python 3, VS Code and Git. Create a GitHub account and your first repo, and write a \"Hello, World\" script.\n\nConcepts: what a program is, the terminal, files, version control\nDone when: the repo is public, the E0 video is up, and the hours log and business checklist are started" },
