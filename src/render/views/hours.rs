@@ -15,13 +15,14 @@ use crate::render::routes::{self, Ctx, HOURS_GOAL};
 /// How many weeks of history to show.
 const HISTORY_WEEKS: u64 = 12;
 
+/// Format minutes as decimal hours: 90 → "1.5h", 60 → "1h", 0 → "–".
 fn fmt_mins(m: u32) -> String {
     if m == 0 {
         return "–".into();
     }
     let h = m as f32 / 60.0;
-    if h.fract() == 0.0 {
-        format!("{}h", h as u32)
+    if h.fract() < 0.05 {
+        format!("{}h", h.round() as u32)
     } else {
         format!("{h:.1}h")
     }
@@ -36,12 +37,19 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex) -> Markup {
         .map(|i| week_start - Days::new(i * 7))
         .collect();
 
+    let total_mins = p.total_work_minutes();
+
     let content = html! {
         div.hours-view {
             section aria-labelledby="weekly-hours" {
                 div.sec-head {
                     h2.section-label id="weekly-hours" { "Weekly hours" }
-                    span.mono.dim { "Goal: " (HOURS_GOAL) "h / week" }
+                    div.hours-meta {
+                        span.mono.dim { "Goal: " (HOURS_GOAL) "h / week" }
+                        @if total_mins > 0 {
+                            span.mono.hours-total-all { "Total all time: " strong { (fmt_mins(total_mins)) } }
+                        }
+                    }
                 }
                 a.btn.secondary href=(ctx.href(&routes::timesheet_csv(&p.slug))) download {
                     "↓ Export CSV"
@@ -82,6 +90,7 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex) -> Markup {
                 }
             }
             (task_hours_section(ctx, p, week_start))
+            (task_hours_alltime_section(ctx, p))
         }
     };
 
@@ -121,6 +130,37 @@ fn task_hours_section(ctx: &Ctx, p: &ProjectIndex, week_start: NaiveDate) -> Mar
                     div.hours-task-row {
                         a href=(crate::render::components::task_link(ctx, p, *i)) { (n.task.title.as_str()) }
                         span.mono.dim { (display) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn task_hours_alltime_section(ctx: &Ctx, p: &ProjectIndex) -> Markup {
+    let all_mins = p.task_all_time_minutes();
+    if all_mins.is_empty() {
+        return html! {};
+    }
+    let mut rows: Vec<(usize, u32)> = all_mins
+        .iter()
+        .filter_map(|(id, &mins)| p.get(id).map(|i| (i, mins)))
+        .collect();
+    rows.sort_by_key(|&(_, m)| Reverse(m));
+    let total: u32 = all_mins.values().sum();
+
+    html! {
+        section aria-labelledby="task-hours-total" {
+            div.sec-head {
+                h2.section-label id="task-hours-total" { "All time · by task" }
+                span.mono.dim { "Total: " strong { (fmt_mins(total)) } }
+            }
+            div.hours-tasks {
+                @for (i, mins) in &rows {
+                    @let n = p.node(*i);
+                    div.hours-task-row {
+                        a href=(crate::render::components::task_link(ctx, p, *i)) { (n.task.title.as_str()) }
+                        span.mono.dim { (fmt_mins(*mins)) }
                     }
                 }
             }

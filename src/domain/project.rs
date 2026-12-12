@@ -292,6 +292,28 @@ impl ProjectIndex {
         }
         map
     }
+
+    /// Total minutes logged via `kind: work` entries across all time.
+    pub fn total_work_minutes(&self) -> u32 {
+        self.log
+            .iter()
+            .filter(|e| e.kind == crate::model::LogKind::Work)
+            .filter_map(|e| e.minutes)
+            .sum()
+    }
+
+    /// All-time minutes per task from work log entries (across all weeks).
+    pub fn task_all_time_minutes(&self) -> HashMap<String, u32> {
+        let mut map: HashMap<String, u32> = HashMap::new();
+        for e in &self.log {
+            if e.kind == crate::model::LogKind::Work {
+                if let (Some(mins), Some(task_id)) = (e.minutes, &e.task) {
+                    *map.entry(task_id.clone()).or_default() += mins;
+                }
+            }
+        }
+        map
+    }
 }
 
 #[cfg(test)]

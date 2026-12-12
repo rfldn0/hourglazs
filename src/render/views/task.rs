@@ -21,7 +21,7 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex, i: usize) -> Markup {
     };
 
     let content = html! {
-        div.page-pad.detail data-project=(p.slug) data-id=(n.task.id) {
+        div.page-pad.detail data-project=(p.slug) data-id=(n.task.id) data-status=(n.task.status.key()) {
             div.detail-top {
                 nav.crumbs aria-label="Task path" {
                     a href=(ctx.href(&routes::board(&p.slug, None))) { (p.name) }
@@ -54,7 +54,11 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex, i: usize) -> Markup {
             }
 
             @let logged = p.logged_hours_tree(i);
-    @if ctx.editable { (props_form(n, logged)) } @else { (props_view(n, logged)) }
+            @let work_mins = {
+                let m = p.task_all_time_minutes();
+                p.subtree(i).iter().filter_map(|&j| m.get(&p.nodes[j].task.id)).sum::<u32>()
+            };
+    @if ctx.editable { (props_form(n, logged, work_mins)) } @else { (props_view(n, logged, work_mins)) }
 
             @if ctx.editable {
                 label.block {
@@ -88,7 +92,12 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex, i: usize) -> Markup {
     )
 }
 
-fn props_view(n: &Node, logged: f32) -> Markup {
+fn fmt_work_mins(m: u32) -> String {
+    let h = m as f32 / 60.0;
+    if h.fract() < 0.05 { format!("{}h", h.round() as u32) } else { format!("{h:.1}h") }
+}
+
+fn props_view(n: &Node, logged: f32, work_mins: u32) -> Markup {
     html! {
         dl.props {
             dt { "Status" } dd { (status(n.task.status)) }
@@ -112,6 +121,10 @@ fn props_view(n: &Node, logged: f32) -> Markup {
                     }
                 }
             }
+            @if work_mins > 0 {
+                dt { "Time tracked" }
+                dd { (fmt_work_mins(work_mins)) span.faint { " (all time)" } }
+            }
             @if let Some(d) = n.task.done_on { dt { "Completed" } dd { (short(d)) } }
             @if !n.task.tags.is_empty() {
                 dt { "Tags" }
@@ -121,7 +134,7 @@ fn props_view(n: &Node, logged: f32) -> Markup {
     }
 }
 
-fn props_form(n: &Node, logged: f32) -> Markup {
+fn props_form(n: &Node, logged: f32, work_mins: u32) -> Markup {
     let date = |d: Option<chrono::NaiveDate>| d.map(|d| d.to_string()).unwrap_or_default();
     // Show the effective span, including one derived from subtasks.
     let (start, due) = match n.span {
@@ -180,6 +193,10 @@ fn props_form(n: &Node, logged: f32) -> Markup {
                         span.faint { " of " (hours(Some(est))) " est." }
                     }
                 }
+            }
+            @if work_mins > 0 {
+                span.prop-label { "Time tracked" }
+                span { (fmt_work_mins(work_mins)) span.faint { " (all time)" } }
             }
             @if let Some(d) = n.task.done_on {
                 span.prop-label { "Completed" } span { (short(d)) }

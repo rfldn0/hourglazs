@@ -68,6 +68,7 @@ fn head(ctx: &Ctx, title: &str, stylesheet: &str, fonts: &str, extra: Markup) ->
             script { (PreEscaped(THEME_BOOT)) }
             script src=(ctx.href(routes::SCRIPT)) defer {}
             @if ctx.editable { script src=(ctx.href(routes::EDIT_SCRIPT)) defer {} }
+            @if ctx.editable { script src=(ctx.href(routes::POMODORO_SCRIPT)) defer {} }
         }
     }
 }

@@ -11,7 +11,7 @@
 
 use std::collections::BTreeMap;
 
-use chrono::NaiveDate;
+use chrono::{Datelike, Days, NaiveDate};
 use maud::{Markup, html};
 
 use crate::domain::momentum::{self, Momentum, QUIET_AFTER};
@@ -118,6 +118,12 @@ fn heading(id: &str, title: &str, meta: &str) -> Markup {
     }
 }
 
+/// Format minutes as decimal hours: 90 → "1.5h", 60 → "1h".
+fn fmt_mins(m: u32) -> String {
+    let h = m as f32 / 60.0;
+    if h.fract() < 0.05 { format!("{}h", h.round() as u32) } else { format!("{h:.1}h") }
+}
+
 fn plural(n: impl Into<i64>, one: &str, many: &str) -> String {
     let n = n.into();
     format!("{n} {}", if n == 1 { one } else { many })
@@ -183,9 +189,7 @@ fn momentum_section(projects: &[&ProjectIndex], days: &BTreeMap<NaiveDate, u32>,
                     p.mono { "Current streak · best " (plural(m.longest, "day", "days")) }
                 }
                 @if week_work_mins > 0 {
-                    @let wh = week_work_mins as f32 / 60.0;
-                    @let display = if wh.fract() == 0.0 { format!("{}h", wh as u32) } else { format!("{wh:.1}h") };
-                    p.pub-week-hours { strong { (display) } " this week" }
+                    p.pub-week-hours { strong { (fmt_mins(week_work_mins)) } " this week" }
                 }
                 dl.stats {
                     div {
@@ -238,6 +242,9 @@ fn is_active_leaf(t: &TaskRef) -> bool {
 
 fn project(p: &ProjectIndex, today: NaiveDate) -> Markup {
     let pr = p.overall();
+    let week_start = today - Days::new(today.weekday().num_days_from_monday() as u64);
+    let week_mins = p.weekly_work_minutes(week_start);
+    let total_mins = p.total_work_minutes();
     let refs = (0..p.nodes.len()).map(|idx| TaskRef { project: p, idx });
     let active: Vec<usize> = refs.clone().filter(is_active_leaf).map(|t| t.idx).collect();
     let overdue = refs.clone().filter(|t| t.node().is_leaf() && t.node().is_late(today)).count();
@@ -279,6 +286,17 @@ fn project(p: &ProjectIndex, today: NaiveDate) -> Markup {
             p.mono.proj-count {
                 (pr.done) " / " (pr.total) " tasks"
                 @if overdue > 0 { " · " span.late { "! " (overdue) " overdue" } }
+            }
+            @if week_mins > 0 || total_mins > 0 {
+                p.mono.proj-hours {
+                    @if week_mins > 0 {
+                        strong { (fmt_mins(week_mins)) } " this week"
+                    }
+                    @if total_mins > 0 {
+                        @if week_mins > 0 { " · " }
+                        (fmt_mins(total_mins)) " total"
+                    }
+                }
             }
             @if !p.description.is_empty() { p.proj-desc { (p.description) } }
 

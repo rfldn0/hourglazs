@@ -12,9 +12,10 @@ pub const PUBLIC: [(&str, &[u8]); 5] = [
 ];
 
 /// Only served by the local editing server.
-pub const LOCAL: [(&str, &[u8]); 2] = [
+pub const LOCAL: [(&str, &[u8]); 3] = [
     (routes::STYLE, include_bytes!("../../assets/style.css")),
     (routes::EDIT_SCRIPT, include_bytes!("../../assets/edit.js")),
+    (routes::POMODORO_SCRIPT, include_bytes!("../../assets/pomodoro.js")),
 ];
 
 /// Look up an asset by its route.
