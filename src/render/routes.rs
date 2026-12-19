@@ -15,7 +15,8 @@ pub const PUBLIC_PREVIEW: &str = "public/index.html";
 // to each other by bare file name.
 pub const PUBLIC: &str = "index.html";
 pub const PUBLIC_PAST: &str = "past.html";
-pub const PUBLIC_PAGES: [&str; 2] = [PUBLIC, PUBLIC_PAST];
+pub const PUBLIC_JOURNAL: &str = "journal.html";
+pub const PUBLIC_PAGES: [&str; 3] = [PUBLIC, PUBLIC_PAST, PUBLIC_JOURNAL];
 
 pub const STYLE: &str = "assets/style.css";
 pub const PUBLIC_STYLE: &str = "assets/public.css";

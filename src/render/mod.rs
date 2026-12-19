@@ -61,12 +61,13 @@ pub fn project_csv(site: &Site, slug: &str) -> Option<Vec<u8>> {
 }
 
 /// The public progress page, rendered as if it lived at `path`.
-/// A public page by path (`index.html`, `past.html`), under any prefix.
+/// A public page by path (`index.html`, `past.html`, `journal.html`), under any prefix.
 pub fn public_page(site: &Site, path: &str) -> Option<Markup> {
     let ctx = Ctx::at(site, path, false);
     match path.rsplit('/').next()? {
         routes::PUBLIC => Some(views::public::page(&ctx)),
         routes::PUBLIC_PAST => Some(views::past::page(&ctx)),
+        routes::PUBLIC_JOURNAL => Some(views::journal::page(&ctx)),
         _ => None,
     }
 }

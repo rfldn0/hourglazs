@@ -12,7 +12,17 @@
       "status": "doing",
       "start": "2026-12-14",
       "due": "2026-12-18",
-      "description": "Install Python 3, VS Code and Git. Create a GitHub account and your first repo, and write a \"Hello, World\" script.\n\nConcepts: what a program is, the terminal, files, version control\nDone when: the repo is public, the E0 video is up, and the hours log and business checklist are started"
+      "description": "Install Python 3, VS Code and Git. Create a GitHub account and your first repo, and write a \"Hello, World\" script.\n\nConcepts: what a program is, the terminal, files, version control\nDone when: the repo is public, the E0 video is up, and the hours log and business checklist are started",
+      "logged": [
+        { "at": "2026-12-17", "hours": 2, "note": "Research" }
+      ],
+      "subtasks": [
+        {
+          "id": "GF-28",
+          "title": "Setting up introduction video",
+          "description": "Generate scripts, introduction to the game mechanics, expectations, and selling point; target audience, etc."
+        }
+      ]
     },
     {
       "id": "GF-2",
@@ -131,6 +141,20 @@
     { "id": "GF-26", "title": "P5.4 · Backend system design (scaling, caching, queues)", "status": "backlog" }
   ],
   "log": [
+    { "at": "2026-12-17T09:24", "task": "GF-28", "kind": "event", "text": "created Setting up introduction video" },
+    { "at": "2026-12-17T09:22", "task": "GF-1", "kind": "work", "minutes": 1, "category": "development", "text": "Pomodoro: 1m" },
+    { "at": "2026-12-17T09:21", "task": "GF-1", "kind": "work", "minutes": 2, "category": "development", "text": "Pomodoro: 2m" },
+    {
+      "at": "2026-12-17T09:21",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "logged 2h on E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)"
+    },
+    {
+      "at": "2026-12-17T09:21",
+      "task": "GF-1",
+      "text": "Research on Nier Automata, Procedural world generation; perlin noise, simplex noise, and spherical cube coordinate.\n\nSpherical cube coordinate was researched for curiosity since, it will help in building the planet generator in the future."
+    },
     {
       "at": "2026-12-15T21:07",
       "task": "GF-1",

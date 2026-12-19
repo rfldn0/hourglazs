@@ -128,6 +128,7 @@ pub fn page(ctx: &Ctx, chrome: Chrome, content: Markup) -> Markup {
 pub enum PublicNav {
     Progress,
     Past,
+    Journal,
 }
 
 /// The public site's shell: no sidebar, no links into the private app.
@@ -142,6 +143,7 @@ pub fn public_page(ctx: &Ctx, nav: PublicNav, status: Markup, content: Markup) -
             format!("What {} is building, and how far along it is.", site.owner),
         ),
         PublicNav::Past => (format!("Past projects · {}", site.title), format!("Projects {} has finished.", site.owner)),
+        PublicNav::Journal => (format!("Journal · {}", site.title), format!("End-of-day reflections from {}.", site.owner)),
     };
     let extra = html! {
         meta name="description" content=(description);
@@ -166,6 +168,7 @@ pub fn public_page(ctx: &Ctx, nav: PublicNav, status: Markup, content: Markup) -
                         nav.tabs aria-label="Pages" {
                             (tab(routes::PUBLIC, "Progress", PublicNav::Progress))
                             (tab(routes::PUBLIC_PAST, "Past projects", PublicNav::Past))
+                            (tab(routes::PUBLIC_JOURNAL, "Journal", PublicNav::Journal))
                         }
                         (status)
                         button.theme-btn type="button" data-theme-toggle aria-label="Switch colour theme" {

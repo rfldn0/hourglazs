@@ -9,7 +9,7 @@ use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 
 use crate::data;
-use crate::edit::{self, log_work, NewTask, Summary, TaskPatch};
+use crate::edit::{self, log_work, reflect, NewTask, Summary, TaskPatch};
 use crate::model::{Priority, Status};
 
 #[derive(Deserialize)]
@@ -73,6 +73,13 @@ struct LogWorkReq {
     text: String,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ReflectReq {
+    project: String,
+    text: String,
+}
+
 /// Returns the JSON reply and a one-line summary of what changed.
 pub fn handle(data_dir: &Path, op: &str, body: &str) -> Result<(Value, Summary)> {
     let mut loaded = data::load(data_dir)?;
@@ -108,6 +115,11 @@ pub fn handle(data_dir: &Path, op: &str, body: &str) -> Result<(Value, Summary)>
         "log-work" => {
             let r: LogWorkReq = parse(body)?;
             let s = log_work(project(&mut loaded, &r.project)?, r.task.as_deref(), r.minutes, r.category, r.text, now)?;
+            (r.project, json!({}), s)
+        }
+        "reflect" => {
+            let r: ReflectReq = parse(body)?;
+            let s = reflect(project(&mut loaded, &r.project)?, &r.text, now)?;
             (r.project, json!({}), s)
         }
         other => bail!("unknown operation {other:?}"),

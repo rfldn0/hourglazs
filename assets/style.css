@@ -452,8 +452,6 @@ button.link-quiet { border: 0; background: none; padding: 0; cursor: pointer; ma
 .pomo-task { font-size: 12px; color: var(--dim); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
 .pomo-time { font: 600 28px/1 var(--mono); color: var(--text); letter-spacing: .05em; font-variant-numeric: tabular-nums; }
 .pomo-label { font: 500 10px var(--mono); letter-spacing: .1em; color: var(--faint); text-transform: uppercase; }
-.pomo-label.pomo-running { color: var(--amber); }
-.pomo-label.pomo-done { color: var(--green); }
 .pomo-btn {
   flex: 1; height: 30px; padding: 0 10px; border: 1px solid var(--line2);
   border-radius: 4px; background: var(--panel2); color: var(--dim);
@@ -471,3 +469,13 @@ button.link-quiet { border: 0; background: none; padding: 0; cursor: pointer; ma
 }
 .pomo-x:hover { color: var(--text); background: var(--hover); }
 .proj-hours { margin: 2px 0 0; color: var(--dim); font-size: 12px; }
+#pomo-reflect { padding-top: 8px; border-top: 1px solid var(--line2); margin-top: 4px; }
+#pomo-reflect[hidden] { display: none !important; }
+.pomo-reflect-label { font-size: 11px; color: var(--dim); font-weight: 500; margin: 0 0 6px; }
+#pomo-reflect-ta {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  background: var(--panel2); border: 1px solid var(--line2); border-radius: 4px;
+  color: var(--text); font: 12px/1.4 inherit; padding: 6px 8px;
+  margin-bottom: 6px; outline: none;
+}
+#pomo-reflect-ta:focus { border-color: var(--rule); }

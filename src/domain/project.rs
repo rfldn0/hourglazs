@@ -229,18 +229,22 @@ impl ProjectIndex {
             .sum()
     }
 
-    /// Minutes logged via `kind: work` entries within [week_start, week_start+6].
+    /// Minutes logged (work sessions + manual task hours) within [week_start, week_start+6].
     pub fn weekly_work_minutes(&self, week_start: NaiveDate) -> u32 {
         let week_end = week_start + Days::new(6);
-        self.log
+        let from_log: u32 = self.log
             .iter()
             .filter(|e| e.kind == crate::model::LogKind::Work)
-            .filter(|e| {
-                let d = e.at.date();
-                d >= week_start && d <= week_end
-            })
+            .filter(|e| { let d = e.at.date(); d >= week_start && d <= week_end })
             .filter_map(|e| e.minutes)
-            .sum()
+            .sum();
+        let from_logged: u32 = self.nodes
+            .iter()
+            .flat_map(|n| n.task.logged.iter())
+            .filter(|e| e.at >= week_start && e.at <= week_end)
+            .map(|e| (e.hours * 60.0).round() as u32)
+            .sum();
+        from_log + from_logged
     }
 
     /// Minutes per category for a given week (Mon–Sun). Categories with 0 minutes are omitted.
@@ -276,7 +280,7 @@ impl ProjectIndex {
             .collect()
     }
 
-    /// Total minutes per task from work log entries in a given week.
+    /// Total minutes per task (work sessions + manual logged hours) in a given week.
     pub fn task_minutes_in_week(&self, week_start: NaiveDate) -> std::collections::HashMap<String, u32> {
         let week_end = week_start + Days::new(6);
         let mut map: std::collections::HashMap<String, u32> = std::collections::HashMap::new();
@@ -290,25 +294,49 @@ impl ProjectIndex {
                 }
             }
         }
+        for node in &self.nodes {
+            for e in &node.task.logged {
+                if e.at >= week_start && e.at <= week_end {
+                    let mins = (e.hours * 60.0).round() as u32;
+                    if mins > 0 {
+                        *map.entry(node.task.id.clone()).or_default() += mins;
+                    }
+                }
+            }
+        }
         map
     }
 
-    /// Total minutes logged via `kind: work` entries across all time.
+    /// Total minutes logged (work sessions + manual task hours) across all time.
     pub fn total_work_minutes(&self) -> u32 {
-        self.log
+        let from_log: u32 = self.log
             .iter()
             .filter(|e| e.kind == crate::model::LogKind::Work)
             .filter_map(|e| e.minutes)
-            .sum()
+            .sum();
+        let from_logged: u32 = self.nodes
+            .iter()
+            .flat_map(|n| n.task.logged.iter())
+            .map(|e| (e.hours * 60.0).round() as u32)
+            .sum();
+        from_log + from_logged
     }
 
-    /// All-time minutes per task from work log entries (across all weeks).
+    /// All-time minutes per task (work sessions + manual logged hours).
     pub fn task_all_time_minutes(&self) -> HashMap<String, u32> {
         let mut map: HashMap<String, u32> = HashMap::new();
         for e in &self.log {
             if e.kind == crate::model::LogKind::Work {
                 if let (Some(mins), Some(task_id)) = (e.minutes, &e.task) {
                     *map.entry(task_id.clone()).or_default() += mins;
+                }
+            }
+        }
+        for node in &self.nodes {
+            for e in &node.task.logged {
+                let mins = (e.hours * 60.0).round() as u32;
+                if mins > 0 {
+                    *map.entry(node.task.id.clone()).or_default() += mins;
                 }
             }
         }

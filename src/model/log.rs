@@ -24,6 +24,8 @@ pub enum LogKind {
     Event,
     /// A work session with duration and category.
     Work,
+    /// End-of-day reflection written at clock-out.
+    Reflection,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]

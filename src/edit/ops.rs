@@ -173,6 +173,15 @@ pub fn comment(p: &mut Project, task: Option<&str>, text: &str, now: NaiveDateTi
     Ok(format!("{}: note", task.unwrap_or(&p.key)))
 }
 
+pub fn reflect(p: &mut Project, text: &str, now: NaiveDateTime) -> Result<Summary> {
+    let text = text.trim();
+    if text.is_empty() {
+        bail!("reflection is empty");
+    }
+    log(p, now, None, LogKind::Reflection, text.into());
+    Ok(format!("{}: reflection", p.key))
+}
+
 /// Newest entries go first, matching how the files are written by hand.
 fn log(p: &mut Project, at: NaiveDateTime, task: Option<&str>, kind: LogKind, text: String) {
     p.log.insert(0, LogEntry { at, task: task.map(String::from), kind, minutes: None, category: None, text });

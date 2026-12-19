@@ -239,6 +239,17 @@ details.phases summary:hover { color: var(--text); }
 .log-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; min-height: 44px; padding: 10px 0; line-height: 1.45; }
 .log-project { font-size: 13px; color: var(--faint); text-align: right; white-space: nowrap; }
 
+/* ---------- journal ---------- */
+.journal-list { display: flex; flex-direction: column; gap: 0; }
+.journal-day { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.journal-day:last-child { border-bottom: none; }
+.journal-date { font: 600 18px/1 var(--font); letter-spacing: -.01em; margin-bottom: 16px; color: var(--text); }
+.journal-entry { margin-bottom: 10px; }
+.journal-entry:last-child { margin-bottom: 0; }
+.journal-project { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+.journal-text { line-height: 1.65; color: var(--dim); max-width: 72ch; white-space: pre-line; }
+.journal-text:last-child { margin-bottom: 0; }
+
 /* ---------- footer ---------- */
 .foot { margin-top: 40px; border-top: 1px solid var(--line2); font: 12px/1.6 var(--mono); color: var(--faint); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding-block: 20px; }
