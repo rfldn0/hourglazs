@@ -41,6 +41,12 @@ pub fn page(ctx: &Ctx, p: &ProjectIndex, i: usize) -> Markup {
                 h2.detail-title { @if n.task.milestone { "◆ " } (title_of(n)) }
             }
 
+            @if ctx.editable && n.task.status == Status::Doing {
+                div.banner role="status" {
+                    span.grow { "Task is in progress." }
+                    button.btn type="button" data-clock-in=(n.task.id) data-clock-title=(title_of(n)) { "Clock in" }
+                }
+            }
             @if pr.is_some_and(|pr| pr.done == pr.total) && !n.is_done() {
                 div.banner role="status" {
                     span.grow { "All subtasks are done." }

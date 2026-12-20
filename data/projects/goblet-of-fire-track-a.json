@@ -8,10 +8,11 @@
   "tasks": [
     {
       "id": "GF-1",
-      "title": "E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)",
-      "status": "doing",
+      "title": "E0 · Setup: research, set up python ide for contained env.",
+      "status": "done",
       "start": "2026-12-14",
       "due": "2026-12-18",
+      "done_on": "2026-12-19",
       "description": "Install Python 3, VS Code and Git. Create a GitHub account and your first repo, and write a \"Hello, World\" script.\n\nConcepts: what a program is, the terminal, files, version control\nDone when: the repo is public, the E0 video is up, and the hours log and business checklist are started",
       "logged": [
         { "at": "2026-12-17", "hours": 2, "note": "Research" }
@@ -26,10 +27,14 @@
     },
     {
       "id": "GF-2",
-      "title": "E1 · Creature stat roller (variables, types, random, I/O)",
+      "title": "E1 · Variables, procedural terrain generation, Godot introduction.",
+      "status": "doing",
       "start": "2026-12-21",
       "due": "2027-01-01",
-      "description": "A program that generates a random creature with a name, species, health, speed and strength, and prints it.\n\nConcepts: variables, data types, random, input()/print(), f-strings\nDone when: each run produces a different creature, and the user can type a name"
+      "description": "Random noise generation in Godot Game engine, introduction to C#.",
+      "logged": [
+        { "at": "2026-12-19", "hours": 2 }
+      ]
     },
     {
       "id": "GF-3",
@@ -141,6 +146,21 @@
     { "id": "GF-26", "title": "P5.4 · Backend system design (scaling, caching, queues)", "status": "backlog" }
   ],
   "log": [
+    {
+      "at": "2026-12-19T18:13",
+      "task": "GF-2",
+      "kind": "event",
+      "text": "logged 2h on E1 · Variables, procedural terrain generation, Godot introduction."
+    },
+    {
+      "at": "2026-12-19T18:12",
+      "task": "GF-2",
+      "kind": "event",
+      "text": "moved E1 · Creature stat roller (variables, types, random, I/O) to In progress"
+    },
+    { "at": "2026-12-19T18:11", "task": "GF-1", "kind": "event", "text": "completed E0 · Setup: research, set up python ide for contained env." },
+    { "at": "2026-12-19T18:10", "task": "GF-1", "kind": "work", "minutes": 10, "category": "development", "text": "10m" },
+    { "at": "2026-12-19T18:00", "task": "GF-1", "kind": "work", "minutes": 315, "category": "development", "text": "315m" },
     { "at": "2026-12-17T09:24", "task": "GF-28", "kind": "event", "text": "created Setting up introduction video" },
     { "at": "2026-12-17T09:22", "task": "GF-1", "kind": "work", "minutes": 1, "category": "development", "text": "Pomodoro: 1m" },
     { "at": "2026-12-17T09:21", "task": "GF-1", "kind": "work", "minutes": 2, "category": "development", "text": "Pomodoro: 2m" },

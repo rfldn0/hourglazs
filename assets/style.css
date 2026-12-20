@@ -219,6 +219,14 @@ body::after { background: url(sky/stars-bright.svg) 211px 97px; animation: twink
 .card-drill { position: relative; z-index: 1; color: var(--faint); }
 .card-drill:hover { color: var(--text); }
 .card-id { margin-left: auto; font: 10px var(--mono); }
+.card-clock-in {
+  position: relative; z-index: 1; align-self: flex-start;
+  font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px; border: 1px solid var(--amber);
+  color: var(--amber); background: transparent; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.card-clock-in:hover { background: var(--amber); color: var(--bg); }
 
 /* ---------- tasks ---------- */
 .tasks { overflow-x: auto; }

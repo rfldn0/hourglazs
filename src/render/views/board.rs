@@ -94,6 +94,11 @@ fn card(ctx: &Ctx, p: &ProjectIndex, i: usize) -> Markup {
                 }
                 span.card-id { (n.task.id) }
             }
+            @if ctx.editable && n.task.status == Status::Doing {
+                button.card-clock-in type="button"
+                    data-clock-in=(n.task.id)
+                    data-clock-title=(title_of(n)) { "Clock in" }
+            }
         }
     }
 }

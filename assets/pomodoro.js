@@ -1,7 +1,7 @@
 // hourglazs — Clock-in widget (local server only).
 //
 // Flow:
-//  1. Any task with status "doing" on the current project page starts a session.
+//  1. Click "Clock in" on any "doing" task card or its detail page.
 //  2. A floating widget shows task name + elapsed clock-in time.
 //  3. "Clock out" (or ✕) prompts for an end-of-day reflection, then logs
 //     elapsed time via POST /api/log-work and saves the note via POST /api/reflect.
@@ -192,8 +192,28 @@
       .catch(e => toast('Clock-out error: ' + e.message));
   };
 
+  // ── start a session manually ───────────────────────────────────────────────
+  const startSession = (taskId, taskTitle) => {
+    const project = body.dataset.project;
+    if (!project) return;
+    const existing = store.get();
+    if (existing) {
+      toast('Already clocked in to: ' + existing.title);
+      return;
+    }
+    store.set({ project, id: taskId, title: taskTitle, clockedIn: Date.now() });
+    showW(); render(); startTick();
+    toast('Clocked in: ' + taskTitle);
+  };
+
   // ── button delegation ─────────────────────────────────────────────────────
   document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-clock-in]');
+    if (btn) {
+      e.stopPropagation();
+      startSession(btn.dataset.clockIn, btn.dataset.clockTitle || btn.dataset.clockIn);
+      return;
+    }
     const id = e.target.id;
     if (!['pomo-dismiss', 'pomo-out', 'pomo-reflect-save', 'pomo-reflect-skip'].includes(id)) return;
     e.stopPropagation();
@@ -212,31 +232,23 @@
     const project = body.dataset.project;
     if (!project) return;
 
-    const doing = findDoingTasks();
-    const sess  = store.get();
+    const sess = store.get();
+    if (!sess) return;
 
-    if (sess) {
-      if (sess.project === project) {
-        const stillDoing = doing.some(t => t.id === sess.id);
-        if (stillDoing) {
-          showW(); render(); startTick();
-          return;
-        }
+    if (sess.project === project) {
+      const doing = findDoingTasks();
+      const stillDoing = doing.some(t => t.id === sess.id);
+      if (stillDoing) {
+        // Resume existing session
+        showW(); render(); startTick();
+      } else {
         // Task moved out of doing — log elapsed time silently and clear
         const mins = Math.floor((Date.now() - sess.clockedIn) / 60000);
         if (mins > 0) logWork(sess.project, sess.id, mins).catch(() => {});
         store.clear();
-      } else {
-        return; // Session belongs to a different project — leave it alone
       }
     }
-
-    // No active session — auto-start for the first doing task found
-    if (doing.length > 0) {
-      const t = doing[0];
-      store.set({ project: t.project, id: t.id, title: t.title, clockedIn: Date.now() });
-      showW(); render(); startTick();
-    }
+    // Session belongs to a different project — leave it alone
   };
 
   init();
