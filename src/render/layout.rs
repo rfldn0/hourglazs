@@ -50,8 +50,10 @@ pub struct Chrome<'a> {
 const THEME_BOOT: &str =
     "try{var t=localStorage.getItem('hourglazs.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}";
 
-/// The app's typeface.
-const APP_FONTS: &str = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap";
+/// The local app's typeface (matches public page: Roboto Mono only).
+const APP_FONTS: &str = "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap";
+/// The public page typeface: Roboto Mono only (pixel-art professional aesthetic).
+const PUBLIC_FONTS: &str = "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap";
 
 fn head(ctx: &Ctx, title: &str, stylesheet: &str, fonts: &str, extra: Markup) -> Markup {
     html! {
@@ -159,7 +161,7 @@ pub fn public_page(ctx: &Ctx, nav: PublicNav, status: Markup, content: Markup) -
     html! {
         (DOCTYPE)
         html lang="en" {
-            (head(ctx, &title, routes::PUBLIC_STYLE, APP_FONTS, extra))
+            (head(ctx, &title, routes::PUBLIC_STYLE, PUBLIC_FONTS, extra))
             body {
                 a.skip href="#main" { "Skip to content" }
                 header.top {

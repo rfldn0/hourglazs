@@ -128,4 +128,32 @@
     const link = document.querySelector('[data-key="' + CSS.escape(e.key) + '"]');
     if (link) { e.preventDefault(); if (link.href) location.href = link.href; else link.click(); }
   });
+
+  /* ---- scroll-triggered entrance animations (public page) ---- */
+  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!noMotion && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('.proj, .timeline li, .log-row, .stats > div, .heat');
+    if (targets.length) {
+      const animateBar = el => {
+        el.querySelectorAll('.bar-fill').forEach(bar => {
+          const target = bar.style.width;
+          bar.style.transition = 'none';
+          bar.style.width = '0';
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            bar.style.transition = 'width .9s cubic-bezier(.22,1,.36,1)';
+            bar.style.width = target;
+          }));
+        });
+      };
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in-view');
+          animateBar(e.target);
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -16px 0px' });
+      targets.forEach(el => io.observe(el));
+    }
+  }
 })();

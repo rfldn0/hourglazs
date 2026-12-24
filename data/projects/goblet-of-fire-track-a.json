@@ -1,51 +1,71 @@
 {
   "$schema": "../../schema/project.schema.json",
-  "name": "Goblet of Fire · C++ and OpenGL roadmap",
+  "name": "Goblet of Fire",
   "key": "GF",
   "color": "red",
-  "description": "Learn C++ and OpenGL by building Lyonesse, an open-world ecosystem where creatures breed, mutate and evolve; one concept, one video, one game piece per task",
+  "description": "A story-driven open-world evolution simulation built in phases — procedurally generated worlds, emergent ecosystems, and lore developed from scratch. Milestone-based YouTube releases mark each major breakthrough.",
   "image": "images/goblet-of-fire.png",
   "tasks": [
-    { "id": "GF-1", "title": "E0 · Setup: Day 1, first program, Git and GitHub", "status": "doing" },
-    { "id": "GF-2", "title": "E1 · C++ setup: compiler, CMake, VS Code, first compiled program (compile vs. interpret) (Dec 28 – Jan 8, 2027)" },
-    { "id": "GF-3", "title": "E2 · Creature stat roller in C++ (variables, types, <random>, iostream) (Jan 11 – Jan 22, 2027)" },
-    { "id": "GF-4", "title": "E3 · Creature cards (functions, structs, std::string, std::vector) (Jan 25 – Feb 5, 2027)" },
-    { "id": "GF-5", "title": "E4 · The Creature class (classes, constructors, header and source files) (Feb 8 – Feb 19, 2027)" },
-    { "id": "GF-6", "title": "E5 · Memory and pointers (stack vs. heap, references, pointers, smart pointers) (Feb 22 – Mar 5, 2027)" },
-    { "id": "GF-7", "title": "E6 · Breeding machine (trait inheritance, mutation, random distributions) (Mar 8 – Mar 19, 2027)", "status": "backlog" },
     {
-      "id": "GF-8",
-      "title": "E7 · Natural selection in the terminal (sorting, <algorithm>, fitness, genetic algorithm) (Mar 22 – Apr 2, 2027)",
-      "status": "backlog"
+      "id": "GF-1",
+      "title": "E0 · Setup — environment, first repo, hello world",
+      "status": "done",
+      "start": "2026-12-14",
+      "due": "2026-12-18",
+      "done_on": "2026-12-19",
+      "description": "Install Python 3, VS Code and Git. Create a GitHub account and your first repo, and write a \"Hello, World\" script.\n\nConcepts: what a program is, the terminal, files, version control\nDone when: the repo is public, the E0 video is up, and the hours log and business checklist are started",
+      "logged": [
+        { "at": "2026-12-17", "hours": 2, "note": "Research" }
+      ],
+      "subtasks": [
+        {
+          "id": "GF-28",
+          "title": "Setting up introduction video",
+          "status": "done",
+          "description": "Generate scripts, introduction to the game mechanics, expectations, and selling point; target audience, etc."
+        }
+      ]
     },
-    { "id": "GF-9", "title": "Buffer · Buffer week: refactor, review C++ fundamentals (Apr 5 – Apr 9, 2027)", "status": "backlog" },
-    { "id": "GF-10", "title": "E8 · First window (GLFW, GLAD, the game loop) (Apr 12 – Apr 23, 2027)", "status": "backlog" },
-    { "id": "GF-11", "title": "E9 · Hello triangle (VBO, VAO, GLSL shaders) (Apr 26 – May 7, 2027)", "status": "backlog" },
-    { "id": "GF-12", "title": "E10 · Shaders, colors and textures (May 10 – May 21, 2027)", "status": "backlog" },
-    { "id": "GF-13", "title": "E11 · Transformations and camera (GLM, vectors, matrices) (May 24 – Jun 4, 2027)", "status": "backlog" },
-    { "id": "GF-14", "title": "E12 · 2D tile world (grid rendering, instancing, world seeds) (Jun 7 – Jun 18, 2027)", "status": "backlog" },
-    { "id": "GF-15", "title": "Buffer · Buffer week: catch up, prepare master's application materials (Jun 21 – Jun 25, 2027)", "status": "backlog" },
-    { "id": "GF-16", "title": "E13 · Procedural terrain (noise height maps, terrain mesh) (Jun 28 – Jul 16, 2027)", "status": "backlog" },
-    { "id": "GF-17", "title": "E14 · Infinite world with chunks (hash maps, streaming, memory) (Jul 19 – Jul 30, 2027)", "status": "backlog" },
-    { "id": "GF-18", "title": "E15 · Creatures in the world (instanced rendering, movement, simple AI) (Aug 2 – Aug 13, 2027)", "status": "backlog" },
-    { "id": "GF-19", "title": "E16 · Creatures that find food (graphs, BFS, A* pathfinding) (Aug 16 – Sep 3, 2027)", "status": "backlog" },
-    { "id": "GF-20", "title": "E17 · Predator vs. prey ecosystem (state machines, balancing) (Sep 6 – Sep 17, 2027)", "status": "backlog" },
     {
-      "id": "GF-21",
-      "title": "E18 · MILESTONE: Lyonesse v0.1 - evolution you can watch (itch.io release) (Sep 20 – Oct 1, 2027)",
-      "status": "backlog"
+      "id": "GF-2",
+      "title": "Phase 1 · Prototype — research, lore, and first world",
+      "status": "doing",
+      "start": "2026-12-21",
+      "due": "2026-12-31",
+      "description": "The prototype phase is about discovery: understanding the tech stack, defining the world's story, and producing the first tangible slice of the game — a procedurally generated terrain in Godot using C#.\n\nThis phase has no hard deadline. Progress is tracked through its subtasks, and a YouTube milestone drop will mark the end of the phase when there is something significant worth showing.",
+      "logged": [
+        { "at": "2026-12-19", "hours": 2 }
+      ],
+      "subtasks": [
+        {
+          "id": "GF-34",
+          "title": "Research · Perlin noise & noise theory",
+          "status": "doing",
+          "description": "Understand what Perlin noise is and why it produces natural-looking results. Study the mathematics: gradient noise, octaves, frequency, amplitude, lacunarity, and persistence. Compare Perlin to simplex noise and value noise.\n\nDone when: you can explain how layering octaves produces terrain detail and can sketch the algorithm on paper without references."
+        },
+        {
+          "id": "GF-35",
+          "title": "Research · Godot FastNoiseLite & procedural generation",
+          "description": "Learn Godot's built-in noise tools — FastNoiseLite, NoiseTexture2D, and the Noise resource. Understand how to map noise output to heightmaps, biome thresholds, and tile types.\n\nDone when: you can generate a seeded, reproducible terrain tile in a Godot project and explain what each FastNoiseLite parameter does."
+        },
+        {
+          "id": "GF-36",
+          "title": "Research · C# in Godot — syntax, patterns, GDScript vs C#",
+          "description": "Learn C# as it applies inside Godot: node references, signals, the _Ready/_Process cycle, and the differences from GDScript. Write small scripts that move nodes, respond to input, and use data structures.\n\nDone when: you can write a Godot scene controller in C# from scratch and feel comfortable with the type system and null safety."
+        },
+        {
+          "id": "GF-37",
+          "title": "Lore & world building — history, factions, story beats",
+          "description": "Define the world of Goblet of Fire: what happened before the player arrives, what forces shape the ecosystem, and what stories the world can tell through its creatures and terrain.\n\nQuestions to answer:\n— What ended the last civilisation (or did one ever exist)?\n— What are the dominant species and what roles do they fill?\n— How does the environment (biome, season, scarcity) influence creature behaviour and evolution?\n— Are there factions, regions with distinct cultures or ecosystems, or anomalies in the world's history?\n\nDone when: a written lore document exists that can guide art, mechanics, and narrative direction for the production phase."
+        },
+        {
+          "id": "GF-38",
+          "title": "Prototype · Noise-based terrain generation in Godot",
+          "status": "backlog",
+          "description": "Build the first working terrain prototype: a seeded, chunk-based world generated from layered noise, rendered as coloured tiles or a heightmap in Godot. Biomes are assigned by height and moisture thresholds.\n\nDone when: you can walk through a procedurally generated world that looks meaningfully different from a random seed but consistent within a single seed."
+        }
+      ]
     },
-    { "id": "GF-22", "title": "P3.1 · Unit tests with GoogleTest + CI on GitHub Actions", "status": "backlog" },
-    { "id": "GF-23", "title": "P3.2 · Save and load worlds (serialization, SQLite)", "status": "backlog" },
-    { "id": "GF-24", "title": "P3.3 · 10,000 creatures (profiling, Big-O, spatial hashing, quadtrees)", "status": "backlog" },
-    { "id": "GF-25", "title": "P3.4 · Multithreading: separate simulation and rendering", "status": "backlog" },
-    { "id": "GF-26", "title": "P3.5 · Lighting and 3D terrain shading (normals, Phong lighting)", "status": "backlog" },
-    { "id": "GF-27", "title": "P4.1 · Genome to body (genes control shape, size, speed)", "status": "backlog" },
-    { "id": "GF-28", "title": "P4.2 · Evolving creature brains (small neural nets, neuroevolution)", "status": "backlog" },
-    { "id": "GF-29", "title": "P4.3 · Entity-component-system architecture (data-oriented design)", "status": "backlog" },
-    { "id": "GF-30", "title": "P5.1 · Multiplayer (client-server, state sync, networking)", "status": "backlog" },
-    { "id": "GF-31", "title": "P5.2 · Open-source contributions (graphics or game libraries)", "status": "backlog" },
-    { "id": "GF-32", "title": "P5.3 · Backend system design (scaling, caching, queues)", "status": "backlog" },
     {
       "id": "GF-33",
       "title": "Docs for gameplay and world ecosystem and procedural world generation.",
@@ -53,192 +73,132 @@
       "description": "Learning and writing how the world could be integrated with procedural generation while keeping the lore consistent across multiple world creations.",
       "subtasks": [
         {
-          "id": "GF-34",
+          "id": "GF-40",
           "title": "Gameplay design and worldbuilding",
           "start": "2026-12-23",
           "due": "2026-12-27",
           "description": "Define gameplay scope and world ecosystems; how procedural generation can be used as a way to deliver story."
         }
       ]
+    },
+    {
+      "id": "GF-39",
+      "title": "Milestone · First YouTube drop — prototype showcase",
+      "status": "backlog",
+      "milestone": true,
+      "description": "The first public milestone video for Goblet of Fire. Released when there is something genuinely interesting to show — not a progress update, but a showcase of a working piece: terrain generation, an early creature, or a lore reveal.\n\nThis drop marks the end of Phase 1 and the beginning of Production planning.\n\nScript outline:\n— What is Goblet of Fire? (the game, the vision)\n— The world: a lore teaser\n— The tech: how procedural generation works in Godot\n— What comes next"
+    },
+    {
+      "id": "GF-41",
+      "title": "Procedural world creation on Godot",
+      "status": "backlog",
+      "description": "Show the actual, working world generation in godot."
     }
   ],
   "log": [
+    { "at": "2026-12-24T03:08", "task": "GF-41", "kind": "event", "text": "created Procedural world creation on Godot" },
     { "at": "2026-12-23T03:52", "kind": "reflection", "text": "Read procedural generation introduction" },
     { "at": "2026-12-23T03:52", "task": "GF-33", "kind": "work", "minutes": 41, "category": "development", "text": "41m" },
     { "at": "2026-12-23T00:56", "task": "GF-33", "kind": "event", "text": "moved Docs for gameplay and world ecosystem to In progress" },
-    { "at": "2026-12-23T00:54", "task": "GF-34", "kind": "event", "text": "created Untitled task" },
-    { "at": "2026-12-23T00:54", "task": "GF-33", "kind": "event", "text": "created Untitled task" },
+    { "at": "2026-12-23T00:54", "task": "GF-40", "kind": "event", "text": "created Gameplay design and worldbuilding" },
     {
-      "at": "2026-12-22T23:51",
-      "task": "GF-6",
+      "at": "2026-12-23T00:54",
+      "task": "GF-33",
       "kind": "event",
-      "text": "moved E5 · Memory and pointers (stack vs. heap, references, pointers, smart pointers) (Feb 22 – Mar 5, 2027) to To do"
+      "text": "created Docs for gameplay and world ecosystem and procedural world generation."
     },
+    { "at": "2026-12-21T22:07", "kind": "reflection", "text": "finish documentation and learn perlin noise" },
+    { "at": "2026-12-21T22:07", "task": "GF-2", "kind": "work", "minutes": 97, "category": "development", "text": "97m" },
+    { "at": "2026-12-21T19:34", "kind": "reflection", "text": "prod &  prot" },
+    { "at": "2026-12-21T19:34", "task": "GF-2", "kind": "work", "minutes": 58, "category": "development", "text": "58m" },
     {
-      "at": "2026-12-22T23:51",
-      "task": "GF-5",
+      "at": "2026-12-21T02:00",
       "kind": "event",
-      "text": "moved E4 · The Creature class (classes, constructors, header and source files) (Feb 8 – Feb 19, 2027) to To do"
+      "text": "reworked project structure: phase-based model, prototype phase with research subtasks, lore development, and milestone-based YouTube releases; removed episode/Gantt scheduling"
     },
+    { "at": "2026-12-21T01:38", "kind": "event", "text": "deleted Scoping and Research (GF-29) and 3 subtasks" },
+    { "at": "2026-12-21T01:38", "kind": "event", "text": "created Scoping and Research (GF-33, since removed)" },
+    { "at": "2026-12-21T01:36", "kind": "event", "text": "created Documentation" },
+    { "at": "2026-12-21T01:36", "kind": "event", "text": "created Procedural generation in Godot" },
+    { "at": "2026-12-21T01:35", "kind": "event", "text": "created Alteration for Godot game engine" },
+    { "at": "2026-12-21T01:34", "kind": "event", "text": "created Untitled task" },
     {
-      "at": "2026-12-22T23:51",
-      "task": "GF-4",
-      "kind": "event",
-      "text": "moved E3 · Creature cards (functions, structs, std::string, std::vector) (Jan 25 – Feb 5, 2027) to To do"
-    },
-    {
-      "at": "2026-12-22T23:51",
-      "task": "GF-3",
-      "kind": "event",
-      "text": "moved E2 · Creature stat roller in C++ (variables, types, <random>, iostream) (Jan 11 – Jan 22, 2027) to To do"
-    },
-    {
-      "at": "2026-12-22T23:51",
+      "at": "2026-12-19T18:13",
       "task": "GF-2",
       "kind": "event",
-      "text": "moved E1 · C++ setup: compiler, CMake, VS Code, first compiled program (compile vs. interpret) (Dec 28 – Jan 8, 2027) to To do"
-    },
-    { "at": "2026-12-22T22:55", "task": "GF-32", "kind": "event", "text": "created P5.3 · Backend system design (scaling, caching, queues)" },
-    { "at": "2026-12-22T22:55", "task": "GF-31", "kind": "event", "text": "created P5.2 · Open-source contributions (graphics or game libraries)" },
-    { "at": "2026-12-22T22:55", "task": "GF-30", "kind": "event", "text": "created P5.1 · Multiplayer (client-server, state sync, networking)" },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-29",
-      "kind": "event",
-      "text": "created P4.3 · Entity-component-system architecture (data-oriented design)"
+      "text": "logged 2h on E1 · Variables, procedural terrain generation, Godot introduction."
     },
     {
-      "at": "2026-12-22T22:55",
-      "task": "GF-28",
-      "kind": "event",
-      "text": "created P4.2 · Evolving creature brains (small neural nets, neuroevolution)"
-    },
-    { "at": "2026-12-22T22:55", "task": "GF-27", "kind": "event", "text": "created P4.1 · Genome to body (genes control shape, size, speed)" },
-    { "at": "2026-12-22T22:55", "task": "GF-26", "kind": "event", "text": "created P3.5 · Lighting and 3D terrain shading (normals, Phong lighting)" },
-    { "at": "2026-12-22T22:55", "task": "GF-25", "kind": "event", "text": "created P3.4 · Multithreading: separate simulation and rendering" },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-24",
-      "kind": "event",
-      "text": "created P3.3 · 10,000 creatures (profiling, Big-O, spatial hashing, quadtrees)"
-    },
-    { "at": "2026-12-22T22:55", "task": "GF-23", "kind": "event", "text": "created P3.2 · Save and load worlds (serialization, SQLite)" },
-    { "at": "2026-12-22T22:55", "task": "GF-22", "kind": "event", "text": "created P3.1 · Unit tests with GoogleTest + CI on GitHub Actions" },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-21",
-      "kind": "event",
-      "text": "created E18 · MILESTONE: Lyonesse v0.1 - evolution you can watch (itch.io release) (Sep 20 – Oct 1, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-20",
-      "kind": "event",
-      "text": "created E17 · Predator vs. prey ecosystem (state machines, balancing) (Sep 6 – Sep 17, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-19",
-      "kind": "event",
-      "text": "created E16 · Creatures that find food (graphs, BFS, A* pathfinding) (Aug 16 – Sep 3, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-18",
-      "kind": "event",
-      "text": "created E15 · Creatures in the world (instanced rendering, movement, simple AI) (Aug 2 – Aug 13, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-17",
-      "kind": "event",
-      "text": "created E14 · Infinite world with chunks (hash maps, streaming, memory) (Jul 19 – Jul 30, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-16",
-      "kind": "event",
-      "text": "created E13 · Procedural terrain (noise height maps, terrain mesh) (Jun 28 – Jul 16, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-15",
-      "kind": "event",
-      "text": "created Buffer · Buffer week: catch up, prepare master's application materials (Jun 21 – Jun 25, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-14",
-      "kind": "event",
-      "text": "created E12 · 2D tile world (grid rendering, instancing, world seeds) (Jun 7 – Jun 18, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-13",
-      "kind": "event",
-      "text": "created E11 · Transformations and camera (GLM, vectors, matrices) (May 24 – Jun 4, 2027)"
-    },
-    { "at": "2026-12-22T22:55", "task": "GF-12", "kind": "event", "text": "created E10 · Shaders, colors and textures (May 10 – May 21, 2027)" },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-11",
-      "kind": "event",
-      "text": "created E9 · Hello triangle (VBO, VAO, GLSL shaders) (Apr 26 – May 7, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-10",
-      "kind": "event",
-      "text": "created E8 · First window (GLFW, GLAD, the game loop) (Apr 12 – Apr 23, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-9",
-      "kind": "event",
-      "text": "created Buffer · Buffer week: refactor, review C++ fundamentals (Apr 5 – Apr 9, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-8",
-      "kind": "event",
-      "text": "created E7 · Natural selection in the terminal (sorting, <algorithm>, fitness, genetic algorithm) (Mar 22 – Apr 2, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-7",
-      "kind": "event",
-      "text": "created E6 · Breeding machine (trait inheritance, mutation, random distributions) (Mar 8 – Mar 19, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-6",
-      "kind": "event",
-      "text": "created E5 · Memory and pointers (stack vs. heap, references, pointers, smart pointers) (Feb 22 – Mar 5, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-5",
-      "kind": "event",
-      "text": "created E4 · The Creature class (classes, constructors, header and source files) (Feb 8 – Feb 19, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-4",
-      "kind": "event",
-      "text": "created E3 · Creature cards (functions, structs, std::string, std::vector) (Jan 25 – Feb 5, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
-      "task": "GF-3",
-      "kind": "event",
-      "text": "created E2 · Creature stat roller in C++ (variables, types, <random>, iostream) (Jan 11 – Jan 22, 2027)"
-    },
-    {
-      "at": "2026-12-22T22:55",
+      "at": "2026-12-19T18:12",
       "task": "GF-2",
       "kind": "event",
-      "text": "created E1 · C++ setup: compiler, CMake, VS Code, first compiled program (compile vs. interpret) (Dec 28 – Jan 8, 2027)"
+      "text": "moved E1 · Creature stat roller (variables, types, random, I/O) to In progress"
     },
-    { "at": "2026-12-22T22:55", "task": "GF-1", "kind": "event", "text": "created E0 · Setup: Day 1, first program, Git and GitHub" }
+    { "at": "2026-12-19T18:11", "task": "GF-1", "kind": "event", "text": "completed E0 · Setup: research, set up python ide for contained env." },
+    { "at": "2026-12-19T18:10", "task": "GF-1", "kind": "work", "minutes": 10, "category": "development", "text": "10m" },
+    { "at": "2026-12-19T18:00", "task": "GF-1", "kind": "work", "minutes": 315, "category": "development", "text": "315m" },
+    { "at": "2026-12-17T09:24", "task": "GF-28", "kind": "event", "text": "created Setting up introduction video" },
+    { "at": "2026-12-17T09:22", "task": "GF-1", "kind": "work", "minutes": 1, "category": "development", "text": "Pomodoro: 1m" },
+    { "at": "2026-12-17T09:21", "task": "GF-1", "kind": "work", "minutes": 2, "category": "development", "text": "Pomodoro: 2m" },
+    {
+      "at": "2026-12-17T09:21",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "logged 2h on E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)"
+    },
+    {
+      "at": "2026-12-17T09:21",
+      "task": "GF-1",
+      "text": "Research on Nier Automata, Procedural world generation; perlin noise, simplex noise, and spherical cube coordinate.\n\nSpherical cube coordinate was researched for curiosity since, it will help in building the planet generator in the future."
+    },
+    {
+      "at": "2026-12-15T21:07",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "moved E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo) to In progress"
+    },
+    {
+      "at": "2026-12-15T21:05",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "completed E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)"
+    },
+    { "at": "2026-12-15T21:05", "task": "GF-1", "kind": "work", "minutes": 55, "category": "development", "text": "Pomodoro: 55m" },
+    { "at": "2026-12-15T20:10", "task": "GF-1", "kind": "work", "minutes": 15, "category": "development", "text": "Pomodoro: 15m" },
+    { "at": "2026-12-15T19:54", "task": "GF-1", "kind": "work", "minutes": 22, "category": "development", "text": "Pomodoro: 22m" },
+    { "at": "2026-12-15T19:31", "task": "GF-1", "kind": "work", "minutes": 6, "category": "development", "text": "Pomodoro: 6m" },
+    { "at": "2026-12-15T19:24", "task": "GF-1", "kind": "work", "minutes": 2, "category": "development", "text": "Pomodoro: 2m" },
+    { "at": "2026-12-15T19:20", "task": "GF-1", "kind": "work", "minutes": 59, "category": "development", "text": "Pomodoro: 59m" },
+    { "at": "2026-12-15T18:21", "task": "GF-1", "kind": "work", "minutes": 1, "category": "development", "text": "Pomodoro: 1m" },
+    {
+      "at": "2026-12-15T18:21",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "moved E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo) to In progress"
+    },
+    {
+      "at": "2026-12-11T20:52",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "moved E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo) to To do"
+    },
+    {
+      "at": "2026-12-11T20:52",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "moved E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo) to In progress"
+    },
+    {
+      "at": "2026-12-11T04:26",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "moved E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo) to To do"
+    },
+    {
+      "at": "2026-12-11T04:20",
+      "task": "GF-1",
+      "kind": "event",
+      "text": "created E0 · Setup: Day 1, I know nothing (Python, VS Code, Git, first repo)"
+    }
   ]
 }
