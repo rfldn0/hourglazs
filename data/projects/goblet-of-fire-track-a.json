@@ -96,6 +96,10 @@
     }
   ],
   "log": [
+    { "at": "2026-12-24T22:55", "kind": "reflection", "text": "obs recording, e0 scripts" },
+    { "at": "2026-12-24T22:55", "task": "GF-2", "kind": "work", "minutes": 88, "category": "development", "text": "88m" },
+    { "at": "2026-12-24T14:16", "task": "GF-2", "kind": "work", "minutes": 107, "category": "development", "text": "107m" },
+    { "at": "2026-12-24T14:16", "kind": "reflection", "text": "Procedural generation on godot, test obs recording." },
     { "at": "2026-12-24T03:08", "task": "GF-41", "kind": "event", "text": "created Procedural world creation on Godot" },
     { "at": "2026-12-23T03:52", "kind": "reflection", "text": "Read procedural generation introduction" },
     { "at": "2026-12-23T03:52", "task": "GF-33", "kind": "work", "minutes": 41, "category": "development", "text": "41m" },
