@@ -99,6 +99,12 @@
     }
   ],
   "log": [
+    { "at": "2026-12-25T04:36", "task": "GF-2", "kind": "work", "minutes": 122, "category": "development", "text": "122m" },
+    {
+      "at": "2026-12-25T04:36",
+      "kind": "reflection",
+      "text": "devlog e0 scripts completion, partial e0 recording, research & implementation of sphere procedural generation. Random planet generator."
+    },
     { "at": "2026-12-24T22:59", "task": "GF-35", "kind": "event", "text": "completed Research · Godot FastNoiseLite & procedural generation" },
     { "at": "2026-12-24T22:59", "task": "GF-34", "kind": "event", "text": "completed Research · Perlin noise & noise theory" },
     { "at": "2026-12-24T22:55", "kind": "reflection", "text": "obs recording, e0 scripts" },
