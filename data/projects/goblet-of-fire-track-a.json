@@ -40,12 +40,15 @@
         {
           "id": "GF-34",
           "title": "Research · Perlin noise & noise theory",
-          "status": "doing",
+          "status": "done",
+          "done_on": "2026-12-24",
           "description": "Understand what Perlin noise is and why it produces natural-looking results. Study the mathematics: gradient noise, octaves, frequency, amplitude, lacunarity, and persistence. Compare Perlin to simplex noise and value noise.\n\nDone when: you can explain how layering octaves produces terrain detail and can sketch the algorithm on paper without references."
         },
         {
           "id": "GF-35",
           "title": "Research · Godot FastNoiseLite & procedural generation",
+          "status": "done",
+          "done_on": "2026-12-24",
           "description": "Learn Godot's built-in noise tools — FastNoiseLite, NoiseTexture2D, and the Noise resource. Understand how to map noise output to heightmaps, biome thresholds, and tile types.\n\nDone when: you can generate a seeded, reproducible terrain tile in a Godot project and explain what each FastNoiseLite parameter does."
         },
         {
@@ -96,6 +99,8 @@
     }
   ],
   "log": [
+    { "at": "2026-12-24T22:59", "task": "GF-35", "kind": "event", "text": "completed Research · Godot FastNoiseLite & procedural generation" },
+    { "at": "2026-12-24T22:59", "task": "GF-34", "kind": "event", "text": "completed Research · Perlin noise & noise theory" },
     { "at": "2026-12-24T22:55", "kind": "reflection", "text": "obs recording, e0 scripts" },
     { "at": "2026-12-24T22:55", "task": "GF-2", "kind": "work", "minutes": 88, "category": "development", "text": "88m" },
     { "at": "2026-12-24T14:16", "task": "GF-2", "kind": "work", "minutes": 107, "category": "development", "text": "107m" },
