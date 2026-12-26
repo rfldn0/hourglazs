@@ -82,7 +82,10 @@ pub fn update(p: &mut Project, id: &str, patch: TaskPatch, now: NaiveDateTime) -
     if let Some(v) = patch.due { t.due = v; changed.push("dates"); }
     if let Some(v) = patch.days { t.days = v; changed.push("dates"); }
     if let Some(v) = patch.hours { t.hours = v; changed.push("estimate"); }
-    if let Some(v) = patch.milestone { t.milestone = v; changed.push("milestone"); }
+    if let Some(v) = patch.milestone.filter(|v| *v != t.milestone) {
+        t.milestone = v;
+        events.push(format!("{} {} as a milestone", t.title, if v { "marked" } else { "unmarked" }));
+    }
     if let Some(v) = patch.description { t.description = v.trim_end().into(); changed.push("description"); }
     if let Some(v) = patch.tags {
         t.tags = v.into_iter().map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();

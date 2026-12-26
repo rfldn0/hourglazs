@@ -31,7 +31,7 @@
       "title": "Phase 1 · Prototype — research, lore, and first world",
       "status": "doing",
       "start": "2026-12-21",
-      "due": "2026-12-31",
+      "due": "2027-01-31",
       "description": "The prototype phase is about discovery: understanding the tech stack, defining the world's story, and producing the first tangible slice of the game — a procedurally generated terrain in Godot using C#.\n\nThis phase has no hard deadline. Progress is tracked through its subtasks, and a YouTube milestone drop will mark the end of the phase when there is something significant worth showing.",
       "logged": [
         { "at": "2026-12-19", "hours": 2 }
@@ -73,6 +73,7 @@
       "id": "GF-33",
       "title": "Docs for gameplay and world ecosystem and procedural world generation.",
       "status": "doing",
+      "priority": "high",
       "description": "Learning and writing how the world could be integrated with procedural generation while keeping the lore consistent across multiple world creations.",
       "subtasks": [
         {
@@ -94,11 +95,47 @@
     {
       "id": "GF-41",
       "title": "Procedural world creation on Godot",
+      "status": "doing",
+      "description": "Show the actual, working world generation in godot. Recording.",
+      "tags": ["video-creation", "godot", "docs"]
+    },
+    {
+      "id": "GF-42",
+      "title": "Phase 2: Prototype - Ecosystem, simulation, docs, and world environment",
       "status": "backlog",
-      "description": "Show the actual, working world generation in godot."
+      "description": "Generating immersive world environment with character, mobs, monsters, and player interaction.",
+      "tags": ["Dev & docs"],
+      "subtasks": [
+        { "id": "GF-43", "title": "Npc interaction" },
+        { "id": "GF-44", "title": "Immersive ecosystem" },
+        { "id": "GF-45", "title": "Player interaction" }
+      ]
     }
   ],
   "log": [
+    { "at": "2026-12-25T23:20", "task": "GF-33", "kind": "work", "minutes": 194, "category": "development", "text": "194m" },
+    {
+      "at": "2026-12-25T23:20",
+      "kind": "reflection",
+      "text": "finish procedural generation in processing java, add sand, and the product reflection."
+    },
+    {
+      "at": "2026-12-25T18:17",
+      "task": "GF-33",
+      "kind": "event",
+      "text": "set priority of Docs for gameplay and world ecosystem and procedural world generation. to High"
+    },
+    {
+      "at": "2026-12-25T18:16",
+      "task": "GF-42",
+      "kind": "event",
+      "text": "moved Phase 2: Prototype - Ecosystem, simulation, docs, and world environment to Backlog"
+    },
+    { "at": "2026-12-25T18:16", "task": "GF-45", "kind": "event", "text": "created Player interaction" },
+    { "at": "2026-12-25T18:16", "task": "GF-44", "kind": "event", "text": "created Immersive ecosystem" },
+    { "at": "2026-12-25T18:16", "task": "GF-43", "kind": "event", "text": "created Npc interaction" },
+    { "at": "2026-12-25T18:15", "task": "GF-42", "kind": "event", "text": "created Untitled task" },
+    { "at": "2026-12-25T18:13", "task": "GF-41", "kind": "event", "text": "moved Procedural world creation on Godot to In progress" },
     { "at": "2026-12-25T04:36", "task": "GF-2", "kind": "work", "minutes": 122, "category": "development", "text": "122m" },
     {
       "at": "2026-12-25T04:36",

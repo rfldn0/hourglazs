@@ -187,9 +187,11 @@ fn props_form(n: &Node, logged: f32, work_mins: u32) -> Markup {
             label.prop-label for="f-tags" { "Tags" }
             input.field #f-tags type="text" data-field="tags" value=(n.task.tags.join(", ")) placeholder="comma, separated";
             span.prop-label { "Milestone" }
-            label.inline-fields {
-                input type="checkbox" data-field="milestone" checked[n.task.milestone];
-                span.faint { "Show as a ◆ on timelines and the public page" }
+            div.inline-fields {
+                label {
+                    input type="checkbox" data-field="milestone" checked[n.task.milestone];
+                    span.faint { "Show as a ◆ on timelines and the public page" }
+                }
             }
             @if logged > 0.0 {
                 span.prop-label { "Logged" }
