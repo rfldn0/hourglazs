@@ -95,7 +95,6 @@
     {
       "id": "GF-41",
       "title": "Procedural world creation on Godot",
-      "status": "doing",
       "description": "Show the actual, working world generation in godot. Recording.",
       "tags": ["video-creation", "godot", "docs"]
     },
@@ -113,6 +112,13 @@
     }
   ],
   "log": [
+    { "at": "2026-12-26T20:58", "task": "GF-33", "kind": "work", "minutes": 355, "category": "development", "text": "355m" },
+    {
+      "at": "2026-12-26T20:58",
+      "kind": "reflection",
+      "text": "learn perlin-noise procedural generation by sebastian lague, getting ready for planet generation implementation. Setting up editing tool; capcut & filmcraft. Learn c#."
+    },
+    { "at": "2026-12-26T15:02", "task": "GF-41", "kind": "event", "text": "moved Procedural world creation on Godot to To do" },
     { "at": "2026-12-25T23:20", "task": "GF-33", "kind": "work", "minutes": 194, "category": "development", "text": "194m" },
     {
       "at": "2026-12-25T23:20",
