@@ -74,6 +74,8 @@
       "title": "Docs for gameplay and world ecosystem and procedural world generation.",
       "status": "doing",
       "priority": "high",
+      "start": "2026-12-23",
+      "due": "2027-01-01",
       "description": "Learning and writing how the world could be integrated with procedural generation while keeping the lore consistent across multiple world creations.",
       "subtasks": [
         {
@@ -109,9 +111,30 @@
         { "id": "GF-44", "title": "Immersive ecosystem" },
         { "id": "GF-45", "title": "Player interaction" }
       ]
+    },
+    {
+      "id": "GF-46",
+      "title": "Learning Procedural world generation",
+      "status": "doing",
+      "priority": "high",
+      "description": "Source: sebastian lague, programming chaos, and other sources provided online.",
+      "subtasks": [
+        {
+          "id": "GF-47",
+          "title": "Finish all Sebastian lague video about procedural world generation",
+          "description": "yt: https://www.youtube.com/watch?v=MRNFcywkUSA&list=PLFt_AvWsXl0eBW2EiBtl_sxmDtSgZBxB3&index=3",
+          "tags": ["dev", "learning"]
+        },
+        { "id": "GF-48", "title": "Research on planet generation; procedural generation." }
+      ]
     }
   ],
   "log": [
+    { "at": "2026-12-28T05:52", "task": "GF-46", "kind": "event", "text": "moved Learning Procedural world generation to In progress" },
+    { "at": "2026-12-28T05:52", "task": "GF-48", "kind": "event", "text": "created Research on planet generation; procedural generation." },
+    { "at": "2026-12-28T05:51", "task": "GF-46", "kind": "event", "text": "set priority of Learning Procedural world generation to High" },
+    { "at": "2026-12-28T05:50", "task": "GF-47", "kind": "event", "text": "created Untitled task" },
+    { "at": "2026-12-28T05:50", "task": "GF-46", "kind": "event", "text": "created Untitled task" },
     { "at": "2026-12-26T20:58", "task": "GF-33", "kind": "work", "minutes": 355, "category": "development", "text": "355m" },
     {
       "at": "2026-12-26T20:58",
