@@ -130,6 +130,16 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-30T00:11",
+      "kind": "reflection",
+      "text": "finalize script, finish study game of life; Conway, wolfram one dimensional cellular automaton. Finished with programming life particle simulation by programming chaos at 20:46."
+    },
+    { "at": "2026-12-30T00:11", "task": "GF-33", "kind": "work", "minutes": 195, "category": "development", "text": "195m" },
+    { "at": "2026-12-29T04:27", "kind": "reflection", "text": "script rehersal for e0 devlog & learn ecosystem simulation on youtube and ipad." },
+    { "at": "2026-12-29T04:27", "task": "GF-33", "kind": "work", "minutes": 151, "category": "development", "text": "151m" },
+    { "at": "2026-12-28T19:02", "kind": "reflection", "text": "set up for simulation procedural life generation" },
+    { "at": "2026-12-28T19:02", "task": "GF-46", "kind": "work", "minutes": 20, "category": "development", "text": "20m" },
     { "at": "2026-12-28T05:52", "task": "GF-46", "kind": "event", "text": "moved Learning Procedural world generation to In progress" },
     { "at": "2026-12-28T05:52", "task": "GF-48", "kind": "event", "text": "created Research on planet generation; procedural generation." },
     { "at": "2026-12-28T05:51", "task": "GF-46", "kind": "event", "text": "set priority of Learning Procedural world generation to High" },
