@@ -75,8 +75,12 @@
       "status": "doing",
       "priority": "high",
       "start": "2026-12-23",
-      "due": "2027-01-01",
+      "due": "2027-01-08",
       "description": "Learning and writing how the world could be integrated with procedural generation while keeping the lore consistent across multiple world creations.",
+      "logged": [
+        { "at": "2027-01-02", "hours": 2, "note": "finishing up devlog video script" },
+        { "at": "2027-01-02", "hours": 2, "note": "wrap up documentation for e0 devlog" }
+      ],
       "subtasks": [
         {
           "id": "GF-40",
@@ -130,6 +134,20 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-02T02:13",
+      "task": "GF-33",
+      "kind": "event",
+      "text": "logged 2h on Docs for gameplay and world ecosystem and procedural world generation."
+    },
+    {
+      "at": "2027-01-02T02:12",
+      "task": "GF-33",
+      "kind": "event",
+      "text": "logged 2h on Docs for gameplay and world ecosystem and procedural world generation."
+    },
+    { "at": "2026-12-30T23:59", "task": "GF-46", "kind": "work", "minutes": 80, "category": "development", "text": "80m" },
+    { "at": "2026-12-30T23:59", "kind": "reflection", "text": "finished terry's processing life simulation and complete the summary." },
     {
       "at": "2026-12-30T00:11",
       "kind": "reflection",
