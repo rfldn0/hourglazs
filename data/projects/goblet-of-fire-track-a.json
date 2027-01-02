@@ -29,9 +29,10 @@
     {
       "id": "GF-2",
       "title": "Phase 1 · Prototype — research, lore, and first world",
-      "status": "doing",
+      "status": "done",
       "start": "2026-12-21",
       "due": "2027-01-31",
+      "done_on": "2027-01-02",
       "description": "The prototype phase is about discovery: understanding the tech stack, defining the world's story, and producing the first tangible slice of the game — a procedurally generated terrain in Godot using C#.\n\nThis phase has no hard deadline. Progress is tracked through its subtasks, and a YouTube milestone drop will mark the end of the phase when there is something significant worth showing.",
       "logged": [
         { "at": "2026-12-19", "hours": 2 }
@@ -50,32 +51,17 @@
           "status": "done",
           "done_on": "2026-12-24",
           "description": "Learn Godot's built-in noise tools — FastNoiseLite, NoiseTexture2D, and the Noise resource. Understand how to map noise output to heightmaps, biome thresholds, and tile types.\n\nDone when: you can generate a seeded, reproducible terrain tile in a Godot project and explain what each FastNoiseLite parameter does."
-        },
-        {
-          "id": "GF-36",
-          "title": "Research · C# in Godot — syntax, patterns, GDScript vs C#",
-          "description": "Learn C# as it applies inside Godot: node references, signals, the _Ready/_Process cycle, and the differences from GDScript. Write small scripts that move nodes, respond to input, and use data structures.\n\nDone when: you can write a Godot scene controller in C# from scratch and feel comfortable with the type system and null safety."
-        },
-        {
-          "id": "GF-37",
-          "title": "Lore & world building — history, factions, story beats",
-          "description": "Define the world of Goblet of Fire: what happened before the player arrives, what forces shape the ecosystem, and what stories the world can tell through its creatures and terrain.\n\nQuestions to answer:\n— What ended the last civilisation (or did one ever exist)?\n— What are the dominant species and what roles do they fill?\n— How does the environment (biome, season, scarcity) influence creature behaviour and evolution?\n— Are there factions, regions with distinct cultures or ecosystems, or anomalies in the world's history?\n\nDone when: a written lore document exists that can guide art, mechanics, and narrative direction for the production phase."
-        },
-        {
-          "id": "GF-38",
-          "title": "Prototype · Noise-based terrain generation in Godot",
-          "status": "backlog",
-          "description": "Build the first working terrain prototype: a seeded, chunk-based world generated from layered noise, rendered as coloured tiles or a heightmap in Godot. Biomes are assigned by height and moisture thresholds.\n\nDone when: you can walk through a procedurally generated world that looks meaningfully different from a random seed but consistent within a single seed."
         }
       ]
     },
     {
       "id": "GF-33",
       "title": "Docs for gameplay and world ecosystem and procedural world generation.",
-      "status": "doing",
+      "status": "done",
       "priority": "high",
       "start": "2026-12-23",
       "due": "2027-01-08",
+      "done_on": "2027-01-02",
       "description": "Learning and writing how the world could be integrated with procedural generation while keeping the lore consistent across multiple world creations.",
       "logged": [
         { "at": "2027-01-02", "hours": 2, "note": "finishing up devlog video script" },
@@ -85,8 +71,10 @@
         {
           "id": "GF-40",
           "title": "Gameplay design and worldbuilding",
+          "status": "done",
           "start": "2026-12-23",
           "due": "2026-12-27",
+          "done_on": "2027-01-02",
           "description": "Define gameplay scope and world ecosystems; how procedural generation can be used as a way to deliver story."
         }
       ]
@@ -131,9 +119,31 @@
         },
         { "id": "GF-48", "title": "Research on planet generation; procedural generation." }
       ]
+    },
+    {
+      "id": "GF-49",
+      "title": "e0-devlog video",
+      "status": "doing",
+      "start": "2027-01-02",
+      "due": "2027-01-04",
+      "description": "present a video for e0 devlog, include some technical implementation and simplified understanding of the game mechanics and what is the main purpose of this game."
     }
   ],
   "log": [
+    { "at": "2027-01-02T02:17", "task": "GF-2", "kind": "event", "text": "completed Phase 1 · Prototype — research, lore, and first world" },
+    { "at": "2027-01-02T02:16", "kind": "event", "text": "deleted Prototype · Noise-based terrain generation in Godot (GF-38)" },
+    { "at": "2027-01-02T02:16", "kind": "event", "text": "deleted Lore & world building — history, factions, story beats (GF-37)" },
+    { "at": "2027-01-02T02:16", "kind": "event", "text": "deleted Research · C# in Godot — syntax, patterns, GDScript vs C# (GF-36)" },
+    { "at": "2027-01-02T02:16", "task": "GF-2", "kind": "event", "text": "moved Phase 1 · Prototype — research, lore, and first world to To do" },
+    { "at": "2027-01-02T02:15", "task": "GF-49", "kind": "event", "text": "moved e0-devlog video to In progress" },
+    { "at": "2027-01-02T02:14", "task": "GF-49", "kind": "event", "text": "created Untitled task" },
+    {
+      "at": "2027-01-02T02:14",
+      "task": "GF-33",
+      "kind": "event",
+      "text": "completed Docs for gameplay and world ecosystem and procedural world generation."
+    },
+    { "at": "2027-01-02T02:14", "task": "GF-40", "kind": "event", "text": "completed Gameplay design and worldbuilding" },
     {
       "at": "2027-01-02T02:13",
       "task": "GF-33",
